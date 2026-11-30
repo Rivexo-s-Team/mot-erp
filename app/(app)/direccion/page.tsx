@@ -3,11 +3,13 @@ import Link from "next/link";
 import { BarrasMensuales } from "@/components/direccion/barras-mensuales";
 import { Cifra } from "@/components/direccion/cifra";
 import { Comercial } from "@/components/direccion/comercial";
+import { Costos } from "@/components/direccion/costos";
 import { Operacion } from "@/components/direccion/operacion";
 import { PageHeader } from "@/components/layout/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { requirePermiso, tienePermiso } from "@/lib/auth/session";
 import { resumenComercial } from "@/lib/direccion/comercial";
+import { resumenDeCostos } from "@/lib/direccion/costos";
 import {
   PERIODOS,
   periodoDe,
@@ -15,6 +17,7 @@ import {
 } from "@/lib/direccion/operacion";
 import {
   ingresosPorMes,
+  costosDelTablero,
   operacionDelTablero,
   oportunidadesDelTablero,
   porFacturar,
@@ -46,6 +49,9 @@ export default async function DireccionPage({
   const sesion = await requirePermiso("direccion.ver");
   // La parte comercial sale de las oportunidades: solo para quien las ve.
   const veComercial = tienePermiso(sesion, "oportunidades.ver");
+  // PENDIENTE(P25): el margen solo lo ve quien ve los costos; Comercial, no.
+  const veCostos =
+    tienePermiso(sesion, "costos.ver") && tienePermiso(sesion, "precios.ver");
   const MESES = periodoDe((await searchParams).meses);
   const hoy = hoyEnMexico();
   const meses = ultimosMeses(hoy, MESES);
@@ -59,6 +65,7 @@ export default async function DireccionPage({
     plantas,
     oportunidades,
     operacion,
+    costos,
   ] = await Promise.all([
     ingresosPorMes(meses[0]!, finDeMes(mesActual)),
     rentasVigentes(),
@@ -67,6 +74,7 @@ export default async function DireccionPage({
     porPlanta(meses[0]!, finDeMes(mesActual)),
     veComercial ? oportunidadesDelTablero() : null,
     operacionDelTablero(),
+    veCostos ? costosDelTablero(meses[0]!, finDeMes(mesActual)) : null,
   ]);
   const comercial = oportunidades
     ? resumenComercial(oportunidades, `${meses[0]}T00:00:00-06:00`, hoy)
@@ -224,6 +232,9 @@ export default async function DireccionPage({
             </section>
           );
         })}
+        {costos ? (
+          <Costos monedas={resumenDeCostos(costos, plantas)} meses={MESES} />
+        ) : null}
         {comercial ? <Comercial r={comercial} meses={MESES} /> : null}
         <Operacion
           r={resumenOperacion(operacion, meses, hoy)}
@@ -383,7 +394,7 @@ function PorCliente({
         <p className="mt-3 text-sm text-muted-foreground">
           Robox y renta mensual son los de hoy; lo facturado es de los últimos{" "}
           {meses} meses. El saldo por cobrar es del cliente completo y lleva
-          IVA. La rentabilidad por planta llegará con el registro de costos.
+          IVA.
         </p>
       </CardContent>
     </Card>

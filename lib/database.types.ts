@@ -4205,6 +4205,17 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: string;
       };
+      tablero_costos: {
+        Args: { p_desde: string; p_hasta: string };
+        Returns: {
+          costo: number;
+          cuenta: string;
+          cuenta_id: string;
+          moneda: string;
+          planta: string;
+          planta_id: string;
+        }[];
+      };
       tablero_ingresos: {
         Args: { p_desde: string; p_hasta: string };
         Returns: {

@@ -2,6 +2,7 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { alertasDeFiltro } from "@/lib/flota/data";
 import type { OportunidadDelTablero } from "./comercial";
+import type { CostoDelTablero } from "./costos";
 import type { DatosDeOperacion } from "./operacion";
 import type { IngresoDelMes, RenglonDePlanta } from "./tablero";
 
@@ -112,4 +113,21 @@ export async function operacionDelTablero(): Promise<
     informes: informes.data,
     filtrosPorCambiar: alertas.size,
   };
+}
+
+/**
+ * Costos del periodo por cliente y planta. Con RLS: quien no ve costos
+ * recibe una lista vacía.
+ */
+export async function costosDelTablero(
+  desde: string,
+  hasta: string,
+): Promise<CostoDelTablero[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("tablero_costos", {
+    p_desde: desde,
+    p_hasta: hasta,
+  });
+  if (error) throw new Error("No se pudieron cargar los costos del tablero.");
+  return data;
 }
