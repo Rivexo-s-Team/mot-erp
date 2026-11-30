@@ -470,6 +470,37 @@ export type Database = {
           },
         ];
       };
+      categorias_costo: {
+        Row: {
+          activo: boolean;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          nombre: string;
+          orden: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          activo?: boolean;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          nombre: string;
+          orden?: number;
+          updated_at?: string;
+        };
+        Update: {
+          activo?: boolean;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          nombre?: string;
+          orden?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       condiciones_credito: {
         Row: {
           contacto_cxp_id: string | null;
@@ -811,6 +842,99 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "razones_sociales";
             referencedColumns: ["id", "cuenta_id"];
+          },
+        ];
+      };
+      costos: {
+        Row: {
+          categoria_id: string;
+          comprobante_nombre: string | null;
+          comprobante_ruta: string | null;
+          concepto: string;
+          created_at: string;
+          created_by: string | null;
+          cuenta_id: string | null;
+          deleted_at: string | null;
+          fecha: string;
+          id: string;
+          importe: number;
+          moneda: string;
+          notas: string | null;
+          planta_id: string | null;
+          proveedor: string | null;
+          robox_id: string | null;
+          tipo_cambio: number | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          categoria_id: string;
+          comprobante_nombre?: string | null;
+          comprobante_ruta?: string | null;
+          concepto: string;
+          created_at?: string;
+          created_by?: string | null;
+          cuenta_id?: string | null;
+          deleted_at?: string | null;
+          fecha: string;
+          id?: string;
+          importe: number;
+          moneda?: string;
+          notas?: string | null;
+          planta_id?: string | null;
+          proveedor?: string | null;
+          robox_id?: string | null;
+          tipo_cambio?: number | null;
+          updated_at?: string;
+        };
+        Update: {
+          categoria_id?: string;
+          comprobante_nombre?: string | null;
+          comprobante_ruta?: string | null;
+          concepto?: string;
+          created_at?: string;
+          created_by?: string | null;
+          cuenta_id?: string | null;
+          deleted_at?: string | null;
+          fecha?: string;
+          id?: string;
+          importe?: number;
+          moneda?: string;
+          notas?: string | null;
+          planta_id?: string | null;
+          proveedor?: string | null;
+          robox_id?: string | null;
+          tipo_cambio?: number | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "costos_categoria_id_fkey";
+            columns: ["categoria_id"];
+            isOneToOne: false;
+            referencedRelation: "categorias_costo";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "costos_cuenta_id_fkey";
+            columns: ["cuenta_id"];
+            isOneToOne: false;
+            referencedRelation: "cuentas";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "costos_planta_fkey";
+            columns: ["planta_id", "cuenta_id"];
+            isOneToOne: false;
+            referencedRelation: "plantas";
+            referencedColumns: ["id", "cuenta_id"];
+          },
+          {
+            foreignKeyName: "costos_robox_id_fkey";
+            columns: ["robox_id"];
+            isOneToOne: false;
+            referencedRelation: "robox";
+            referencedColumns: ["id"];
           },
         ];
       };

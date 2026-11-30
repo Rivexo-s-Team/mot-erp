@@ -27,7 +27,8 @@ export type TablaCatalogo =
   | "parametros_laboratorio"
   | "canales_venta"
   | "motivos_perdida"
-  | "cuentas_bancarias";
+  | "cuentas_bancarias"
+  | "categorias_costo";
 
 export type Catalogo = {
   slug: string;
@@ -519,6 +520,24 @@ export const CATALOGOS: Catalogo[] = [
         ],
         valorInicial: "MXN",
       },
+      campoOrden,
+      campoActivo,
+    ],
+  },
+  {
+    slug: "categorias-costo",
+    tabla: "categorias_costo",
+    titulo: "Categorías de costo",
+    singular: "categoría de costo",
+    descripcion:
+      "Para clasificar los costos de MOT: refacciones, viáticos, gastos generales.",
+    permisoVer: "costos.ver",
+    permisoEditar: "costos.editar",
+    ordenarPor: ["orden", "nombre"],
+    nombre: (f) => texto(f.nombre),
+    columnas: [{ titulo: "Categoría", valor: (f) => texto(f.nombre) }],
+    campos: [
+      { name: "nombre", label: "Nombre", tipo: "texto", max: 80 },
       campoOrden,
       campoActivo,
     ],

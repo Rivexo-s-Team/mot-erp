@@ -15,6 +15,7 @@ export type IconoMenu =
   | "facturas"
   | "pagos"
   | "cobranza"
+  | "costos"
   | "muestras"
   | "informes"
   | "ordenes"
@@ -151,6 +152,12 @@ const MENU: GrupoMenu[] = [
         label: "Cuentas por cobrar",
         icono: "cobranza",
         permiso: "facturacion.ver",
+      },
+      {
+        href: "/costos",
+        label: "Costos",
+        icono: "costos",
+        permiso: "costos.ver",
       },
     ],
   },

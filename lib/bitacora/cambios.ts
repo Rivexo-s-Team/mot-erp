@@ -13,6 +13,7 @@ export const TABLAS: Record<string, string> = {
   contrato_tarifas: "Tarifas de contrato",
   contratos: "Contratos",
   cotizacion_lineas: "Partidas de cotización",
+  costos: "Costos",
   cotizaciones: "Cotizaciones",
   equipos_cliente_costos: "Costos de equipos del cliente",
   factura_conceptos: "Conceptos de factura",
