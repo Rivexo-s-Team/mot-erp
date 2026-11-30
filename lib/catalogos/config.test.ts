@@ -36,6 +36,7 @@ describe("catálogos", () => {
       "aceites",
       "actividades",
       "canales_venta",
+      "categorias_costo",
       "cuentas_bancarias",
       "fallas",
       "motivos_perdida",
