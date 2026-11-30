@@ -20,6 +20,7 @@ import {
   obtenerCotizacion,
   parametrosCotizador,
   contactosDeCuenta,
+  terminosPorDefecto,
   vigenciaPorDefectoDias,
 } from "@/lib/cotizaciones/data";
 import { obtenerOportunidad } from "@/lib/pipeline/data";
@@ -77,6 +78,7 @@ export async function crearCotizacion(oportunidadId: string): Promise<void> {
       oportunidad_id: oportunidadId,
       version: await siguienteVersion(oportunidadId),
       vigencia: dias ? sumarDias(hoyEnMexico(), dias) : null,
+      terminos: await terminosPorDefecto(),
     })
     .select("id");
   if (error || !data?.[0]) throw new Error("No se pudo crear la cotización.");
@@ -285,6 +287,7 @@ export async function crearNuevaVersion(
       valor_total_contrato: origen.valor_total_contrato,
       litros_estimados: origen.litros_estimados,
       condiciones: origen.condiciones,
+      terminos: origen.terminos,
       notas: origen.notas,
     })
     .select("id");

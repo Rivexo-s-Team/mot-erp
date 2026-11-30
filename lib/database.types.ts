@@ -1055,6 +1055,7 @@ export type Database = {
           notas: string | null;
           numero_requisicion: string | null;
           oportunidad_id: string;
+          terminos: string | null;
           tipo_cambio: number | null;
           updated_at: string;
           valor_total_contrato: number | null;
@@ -1077,6 +1078,7 @@ export type Database = {
           notas?: string | null;
           numero_requisicion?: string | null;
           oportunidad_id: string;
+          terminos?: string | null;
           tipo_cambio?: number | null;
           updated_at?: string;
           valor_total_contrato?: number | null;
@@ -1098,6 +1100,7 @@ export type Database = {
           notas?: string | null;
           numero_requisicion?: string | null;
           oportunidad_id?: string;
+          terminos?: string | null;
           tipo_cambio?: number | null;
           updated_at?: string;
           valor_total_contrato?: number | null;
@@ -3699,6 +3702,40 @@ export type Database = {
           es_interno?: boolean;
           id?: string;
           nombre?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      terminos_condiciones: {
+        Row: {
+          activo: boolean;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          nombre: string;
+          orden: number;
+          texto: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          activo?: boolean;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          nombre: string;
+          orden?: number;
+          texto: string;
+          updated_at?: string;
+        };
+        Update: {
+          activo?: boolean;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          nombre?: string;
+          orden?: number;
+          texto?: string;
           updated_at?: string;
         };
         Relationships: [];

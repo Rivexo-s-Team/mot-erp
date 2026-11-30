@@ -24,6 +24,7 @@ export type EntradaPdf = {
     valor_total_contrato: number | null;
     litros_estimados: number | null;
     condiciones: string | null;
+    terminos: string | null;
     condiciones_pago: string | null;
     numero_requisicion: string | null;
     created_at: string;
@@ -67,6 +68,8 @@ export type DatosPdf = {
   totales: Renglon[];
   datosAdicionales: Renglon[];
   notas: string[];
+  /** Términos y condiciones, un párrafo por elemento. Vacío = no se imprime el apartado. */
+  terminos: string[];
   nombreArchivo: string;
 };
 
@@ -174,6 +177,10 @@ export function datosParaPdf({
       `Tipo de moneda ${c.moneda}.`,
       ...notasDelVendedor,
     ],
+    terminos: (c.terminos ?? "")
+      .split(/\r?\n/)
+      .map((p) => p.trim())
+      .filter((p) => p !== ""),
     nombreArchivo: nombreArchivo(c.folio, c.version),
   };
 }

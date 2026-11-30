@@ -19,6 +19,7 @@ describe("cotización", () => {
     valor_total_contrato: "",
     litros_estimados: "",
     condiciones: "",
+    terminos: "",
     notas: "",
   };
 

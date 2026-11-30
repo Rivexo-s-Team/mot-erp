@@ -74,7 +74,7 @@ export async function obtenerCotizacion(
     supabase
       .from("cotizaciones")
       .select(
-        "id, folio, version, estado, moneda, tipo_cambio, vigencia, valor_total_contrato, litros_estimados, condiciones, notas, created_at, contacto_id, numero_requisicion, condiciones_pago, contactos (nombre, telefono_celular, telefono_oficina, correo)",
+        "id, folio, version, estado, moneda, tipo_cambio, vigencia, valor_total_contrato, litros_estimados, condiciones, terminos, notas, created_at, contacto_id, numero_requisicion, condiciones_pago, contactos (nombre, telefono_celular, telefono_oficina, correo)",
       )
       .eq("id", cotizacionId)
       .eq("oportunidad_id", oportunidadId)
@@ -166,4 +166,21 @@ export async function direccionDePlanta(
     .eq("id", plantaId)
     .maybeSingle();
   return data ? direccionPlanta(data) || null : null;
+}
+
+/**
+ * Texto de términos y condiciones que se propone en una cotización nueva: el
+ * primero activo del catálogo. Sin catálogo, la cotización nace sin términos.
+ */
+export async function terminosPorDefecto(): Promise<string | null> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("terminos_condiciones")
+    .select("texto")
+    .eq("activo", true)
+    .order("orden")
+    .order("nombre")
+    .limit(1)
+    .maybeSingle();
+  return data?.texto ?? null;
 }

@@ -19,6 +19,7 @@ const entrada: EntradaPdf = {
     litros_estimados: 3120,
     condiciones:
       "Limpieza de aceite por evento, recomendamos su repetición cada 6 meses.\n\n3.- Precio válido por 1 año.  ",
+    terminos: null,
     condiciones_pago: "Contado",
     numero_requisicion: null,
     created_at: "2026-11-11T18:00:00Z",
@@ -159,6 +160,22 @@ describe("datosParaPdf", () => {
     expect(estado("borrador")).toBe(true);
     expect(estado("enviada")).toBe(false);
     expect(estado("aceptada")).toBe(false);
+  });
+
+  it("imprime los términos y condiciones un párrafo por renglón, y nada si no hay", () => {
+    expect(d.terminos).toEqual([]);
+    const con = datosParaPdf({
+      ...entrada,
+      cotizacion: {
+        ...entrada.cotizacion,
+        terminos:
+          " El servicio se presta en planta. \n\n  Vigencia de 15 días.\n",
+      },
+    });
+    expect(con.terminos).toEqual([
+      "El servicio se presta en planta.",
+      "Vigencia de 15 días.",
+    ]);
   });
 
   it("no lleva datos internos: ni notas, ni costo del contenedor, ni precio de referencia", () => {
