@@ -44,7 +44,17 @@ const camposBase = (hoy: string, esAlta: boolean): Campo[] => [
     tipo: "textoLargo",
     opcional: true,
     max: 4000,
-    ayuda: "Lo que el laboratorio concluye y recomienda. Sale en el informe.",
+    ayuda:
+      "Lo que el laboratorio encontró en las muestras. Sale en el informe.",
+  },
+  {
+    name: "interpretacion",
+    label: "Interpretación",
+    tipo: "textoLargo",
+    opcional: true,
+    max: 4000,
+    ayuda:
+      "Qué significan los resultados y qué se recomienda, en palabras para el cliente. Sale en el informe y en el portal.",
   },
   {
     name: "recomienda_cambio_filtro",

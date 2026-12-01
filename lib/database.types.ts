@@ -1796,6 +1796,7 @@ export type Database = {
           fecha_emision: string;
           folio: string;
           id: string;
+          interpretacion: string | null;
           observaciones: string | null;
           planta_id: string;
           publicado_at: string | null;
@@ -1818,6 +1819,7 @@ export type Database = {
           fecha_emision?: string;
           folio: string;
           id?: string;
+          interpretacion?: string | null;
           observaciones?: string | null;
           planta_id: string;
           publicado_at?: string | null;
@@ -1839,6 +1841,7 @@ export type Database = {
           fecha_emision?: string;
           folio?: string;
           id?: string;
+          interpretacion?: string | null;
           observaciones?: string | null;
           planta_id?: string;
           publicado_at?: string | null;
@@ -2122,6 +2125,7 @@ export type Database = {
           deleted_at: string | null;
           equipo_cliente_id: string;
           estado: string;
+          expectativa: string | null;
           fecha_muestreo: string;
           fecha_recepcion: string | null;
           id: string;
@@ -2146,6 +2150,7 @@ export type Database = {
           deleted_at?: string | null;
           equipo_cliente_id: string;
           estado?: string;
+          expectativa?: string | null;
           fecha_muestreo: string;
           fecha_recepcion?: string | null;
           id?: string;
@@ -2169,6 +2174,7 @@ export type Database = {
           deleted_at?: string | null;
           equipo_cliente_id?: string;
           estado?: string;
+          expectativa?: string | null;
           fecha_muestreo?: string;
           fecha_recepcion?: string | null;
           id?: string;

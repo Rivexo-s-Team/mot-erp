@@ -159,6 +159,12 @@ export default async function MuestraPage({
                 </div>
               ))}
             </dl>
+            {m.expectativa ? (
+              <div className="mt-4 rounded-lg border border-marca-cian/40 bg-accent/40 px-3 py-2 text-sm">
+                <p className="font-medium">Qué espera el cliente</p>
+                <p className="whitespace-pre-line">{m.expectativa}</p>
+              </div>
+            ) : null}
             {m.notas ? (
               <p className="mt-4 text-sm whitespace-pre-line text-muted-foreground">
                 {m.notas}

@@ -13,7 +13,7 @@ import type { ParametroLab } from "./resultados";
 /** Lecturas de muestras. RLS: quien tiene laboratorio.ver. */
 
 const COLUMNAS =
-  "id, id_muestra, cuenta_id, planta_id, equipo_cliente_id, orden_id, oportunidad_id, id_caso, tipo, tomada_por, fecha_muestreo, fecha_recepcion, nivel_analisis, estado, punto_muestreo, condicion_operacion, notas, created_at, cuentas (nombre), plantas (nombre), equipos_cliente (identificador, alias, aceites (marca, nombre_comercial, viscosidad_nominal_40c)), ordenes_servicio (folio), oportunidades (nombre)";
+  "id, id_muestra, cuenta_id, planta_id, equipo_cliente_id, orden_id, oportunidad_id, id_caso, tipo, tomada_por, fecha_muestreo, fecha_recepcion, nivel_analisis, estado, punto_muestreo, condicion_operacion, expectativa, notas, created_at, cuentas (nombre), plantas (nombre), equipos_cliente (identificador, alias, aceites (marca, nombre_comercial, viscosidad_nominal_40c)), ordenes_servicio (folio), oportunidades (nombre)";
 
 export async function listarMuestras(filtro: {
   estado?: string;
@@ -183,7 +183,7 @@ export async function contextoDeMuestra(m: Muestra): Promise<ContextoMuestra> {
 // Informes -----------------------------------------------------------------------
 
 const COLUMNAS_INFORME =
-  "id, folio, cuenta_id, planta_id, equipo_cliente_id, estado, fecha_emision, observaciones, recomienda_cambio_filtro, elaboro_id, valido_id, validado_at, publicado_at, contenido, created_at, cuentas (nombre), plantas (nombre), equipos_cliente (identificador, alias, aceites (marca, nombre_comercial, viscosidad_nominal_40c)), informe_muestras (muestra_id)";
+  "id, folio, cuenta_id, planta_id, equipo_cliente_id, estado, fecha_emision, observaciones, interpretacion, recomienda_cambio_filtro, elaboro_id, valido_id, validado_at, publicado_at, contenido, created_at, cuentas (nombre), plantas (nombre), equipos_cliente (identificador, alias, aceites (marca, nombre_comercial, viscosidad_nominal_40c)), informe_muestras (muestra_id)";
 
 export async function listarInformes(filtro: { estado?: string }) {
   const supabase = await createClient();

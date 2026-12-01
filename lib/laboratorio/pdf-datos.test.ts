@@ -74,6 +74,7 @@ const entrada = (
     estado: "validado",
     fecha_emision: "2026-07-15",
     observaciones: "  El aceite mejora.  ",
+    interpretacion: " Puede seguir en servicio. ",
     recomienda_cambio_filtro: false,
     cliente: "Rassini",
     planta: "BYPASA",
@@ -185,6 +186,7 @@ describe("datosInformePdf", () => {
 
   it("observaciones y firmas", () => {
     expect(d.observaciones).toBe("El aceite mejora.");
+    expect(d.interpretacion).toBe("Puede seguir en servicio.");
     expect(d.elaboro).toBe("Laura Laboratorio");
     expect(d.valido).toBe("Diana Dirección · 16/07/2026");
     expect(d.recomendacion).toBeNull();

@@ -46,6 +46,7 @@ export default async function EditarMuestraPage({
               id_caso: m.id_caso,
               punto_muestreo: m.punto_muestreo,
               condicion_operacion: m.condicion_operacion,
+              expectativa: m.expectativa,
               orden_id: m.orden_id,
               oportunidad_id: m.oportunidad_id,
               estado: m.estado,
