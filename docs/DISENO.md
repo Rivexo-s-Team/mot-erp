@@ -458,12 +458,11 @@ MOT compartió el documento "Sistema de procesos operativos" (propuesta de un co
 
 ## 8 bis. Revisión de código (26 de noviembre de 2026)
 
-Se revisó todo el código en tres frentes (seguridad y permisos, dinero y facturación, operación y laboratorio). No se encontraron fugas de datos entre clientes ni de precios a roles sin permiso. Lo corregido está en D71. La captura desde dos teléfonos ya está resuelta (D79). Queda pendiente, por orden de importancia:
+Se revisó todo el código en tres frentes (seguridad y permisos, dinero y facturación, operación y laboratorio). No se encontraron fugas de datos entre clientes ni de precios a roles sin permiso. Lo corregido está en D71. La captura desde dos teléfonos ya está resuelta (D79). El contrato ya avisa si tiene Robox asignados o visitas recurrentes activas: previene al editarlo o eliminarlo y lo marca en rojo si ya está terminado o cancelado; no los quita solo (`pendientesDeCierre` y `avisoDeCierre` en `lib/contratos/campos.ts`). Queda pendiente, por orden de importancia:
 
 | Pendiente | Qué pasa hoy |
 |---|---|
 | Tarifas sin fechas | Una renta que se agrega o se elimina de un contrato cuenta (o deja de contar) para el mes vencido que aún no se genera. Conviene generar las rentas del mes antes de cambiar tarifas. |
-| Terminar o eliminar un contrato | No avisa si tiene visitas recurrentes o un Robox asignado; hay que quitarlos a mano. |
 | Saldo de la orden de compra con anticipo | El anticipo y las rentas a las que se aplica cuentan los dos contra la misma orden de compra, así que puede salir "excedida" sin estarlo. Depende de cómo maneje fiscalmente el anticipo el contador (P8). |
 | Listas muy largas | Órdenes, muestras y lecturas se leen completas; al pasar de unos 1,000 renglones habrá que paginarlas. Hoy hay decenas. |
 | Detalles | El seguimiento de una oportunidad descartada hace más de 90 días se cuenta en Inicio pero no aparece en el tablero (sí en el historial). Inicio no cuenta las órdenes donde el técnico va de acompañante. Una visita mensual programada para el día 31 se recorre al 28. El nombre de quien firma no se guarda hasta que dibuja su firma. El PDF de una orden sin captura muestra los datos propuestos del Robox. Una cotización puede insertarse como aceptada por la API. |

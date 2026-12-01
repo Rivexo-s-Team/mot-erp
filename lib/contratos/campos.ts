@@ -127,6 +127,55 @@ export const validarContrato: Validador = (v) =>
       }
     : null;
 
+/**
+ * Lo que sigue colgando de un contrato y hay que quitar a mano al terminarlo,
+ * cancelarlo o eliminarlo: Robox asignados y visitas recurrentes activas.
+ * Vacío si no hay nada.
+ */
+export function pendientesDeCierre(e: {
+  roboxAsignados: number;
+  visitasActivas: number;
+}): string[] {
+  const p: string[] = [];
+  if (e.roboxAsignados > 0)
+    p.push(
+      e.roboxAsignados === 1
+        ? "1 Robox asignado"
+        : `${e.roboxAsignados} Robox asignados`,
+    );
+  if (e.visitasActivas > 0)
+    p.push(
+      e.visitasActivas === 1
+        ? "1 visita recurrente activa"
+        : `${e.visitasActivas} visitas recurrentes activas`,
+    );
+  return p;
+}
+
+/** Un contrato terminado o cancelado ya no debería tener nada colgando. */
+export const contratoCerrado = (estado: string) =>
+  estado === "terminado" || estado === "cancelado";
+
+/** Aviso para quien edita o ve el contrato; null si no hay nada que avisar. */
+export function avisoDeCierre(
+  estado: string,
+  pendientes: string[],
+): { urgente: boolean; texto: string } | null {
+  if (pendientes.length === 0) return null;
+  const lista = pendientes.join(" y ");
+  const comoQuitar =
+    "Termina la asignación en la ficha del Robox (Flota) y desactiva la visita recurrente en la ficha del contrato.";
+  return contratoCerrado(estado)
+    ? {
+        urgente: true,
+        texto: `Este contrato ya no está vigente y todavía tiene ${lista}. ${comoQuitar}`,
+      }
+    : {
+        urgente: false,
+        texto: `Este contrato tiene ${lista}. Si lo terminas, cancelas o eliminas, no se quitan solos: ${comoQuitar.charAt(0).toLowerCase()}${comoQuitar.slice(1)}`,
+      };
+}
+
 export function camposTarifa(
   equipos: Opcion[],
   moneda: string,

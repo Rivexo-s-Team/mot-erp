@@ -14,6 +14,8 @@ type Props = {
   campos: Campo[];
   valores: Valores;
   cancelarHref: string;
+  /** Lo que sigue colgando del contrato (Robox, visitas), para avisarlo al eliminar. */
+  pendientes?: string[];
 };
 
 export function ContratoForm({
@@ -23,6 +25,7 @@ export function ContratoForm({
   campos,
   valores,
   cancelarHref,
+  pendientes = [],
 }: Props) {
   return (
     <ConfigForm
@@ -34,7 +37,11 @@ export function ContratoForm({
       cancelarHref={cancelarHref}
       textoGuardar={contratoId ? "Guardar cambios" : "Crear contrato"}
       eliminar={contratoId ? () => eliminarContrato(contratoId) : undefined}
-      confirmarEliminar="¿Eliminar este contrato de la lista? Si ya terminó o se canceló, mejor cámbiale el estado."
+      confirmarEliminar={
+        pendientes.length > 0
+          ? `Este contrato todavía tiene ${pendientes.join(" y ")}, que no se quitan solos. ¿Eliminarlo de la lista de todos modos?`
+          : "¿Eliminar este contrato de la lista? Si ya terminó o se canceló, mejor cámbiale el estado."
+      }
     />
   );
 }

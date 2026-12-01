@@ -13,8 +13,10 @@ import { textoFrecuencia } from "@/lib/agenda/campos";
 import { listarVisitas } from "@/lib/agenda/data";
 import { requirePermiso, tienePermiso } from "@/lib/auth/session";
 import {
+  avisoDeCierre,
   etiqueta,
   ordenVencida,
+  pendientesDeCierre,
   textoVigencia,
   TIPOS_CONTRATO,
   UNIDADES_TARIFA,
@@ -77,6 +79,14 @@ export default async function ContratoPage({
       ? await saldosDeOrdenes(c.id)
       : new Map<string, SaldoOrden>();
   const hoy = hoyEnMexico();
+  // Lo que sigue colgando del contrato y no se quita solo al terminarlo.
+  const cierre = avisoDeCierre(
+    c.estado,
+    pendientesDeCierre({
+      roboxAsignados: robox.length,
+      visitasActivas: visitas.filter((v) => v.activa).length,
+    }),
+  );
   const tarifasPorOrden = new Map<string, number>();
   for (const t of tarifas) {
     if (t.orden_compra_id)
@@ -161,6 +171,11 @@ export default async function ContratoPage({
       {typeof error === "string" ? (
         <Alert variant="destructive" className="mb-4">
           <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      ) : null}
+      {cierre?.urgente ? (
+        <Alert variant="destructive" className="mb-4">
+          <AlertDescription>{cierre.texto}</AlertDescription>
         </Alert>
       ) : null}
       {aviso === "tarifas" ? (
