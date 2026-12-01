@@ -5,11 +5,13 @@ import {
   type Valores,
 } from "@/lib/forms/campos";
 import {
+  avisoDeCierre,
   camposContrato,
   camposOrdenCompra,
   camposTarifa,
   ordenVencida,
   partidasATarifas,
+  pendientesDeCierre,
   textoVigencia,
   validarContrato,
   validarOrdenCompra,
@@ -218,5 +220,43 @@ describe("tarifa con orden de compra", () => {
         precio: "289",
       }).success,
     ).toBe(true);
+  });
+});
+
+describe("cierre del contrato", () => {
+  it("lista lo que sigue colgando, en singular y plural", () => {
+    expect(
+      pendientesDeCierre({ roboxAsignados: 0, visitasActivas: 0 }),
+    ).toEqual([]);
+    expect(
+      pendientesDeCierre({ roboxAsignados: 1, visitasActivas: 2 }),
+    ).toEqual(["1 Robox asignado", "2 visitas recurrentes activas"]);
+    expect(
+      pendientesDeCierre({ roboxAsignados: 3, visitasActivas: 1 }),
+    ).toEqual(["3 Robox asignados", "1 visita recurrente activa"]);
+  });
+
+  it("no avisa si no hay nada pendiente", () => {
+    expect(avisoDeCierre("terminado", [])).toBeNull();
+    expect(avisoDeCierre("vigente", [])).toBeNull();
+  });
+
+  it("en un contrato vigente solo previene", () => {
+    const a = avisoDeCierre("vigente", ["1 Robox asignado"]);
+    expect(a?.urgente).toBe(false);
+    expect(a?.texto).toContain("no se quitan solos");
+  });
+
+  it("en uno terminado o cancelado es urgente", () => {
+    for (const estado of ["terminado", "cancelado"]) {
+      const a = avisoDeCierre(estado, [
+        "2 Robox asignados",
+        "1 visita recurrente activa",
+      ]);
+      expect(a?.urgente).toBe(true);
+      expect(a?.texto).toContain(
+        "todavía tiene 2 Robox asignados y 1 visita recurrente activa",
+      );
+    }
   });
 });
