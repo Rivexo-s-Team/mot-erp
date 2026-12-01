@@ -46,6 +46,7 @@ export default async function EditarCotizacionPage({
               valor_total_contrato: cotizacion.valor_total_contrato,
               litros_estimados: cotizacion.litros_estimados,
               condiciones: cotizacion.condiciones,
+              terminos: cotizacion.terminos,
               notas: cotizacion.notas,
             })}
           />

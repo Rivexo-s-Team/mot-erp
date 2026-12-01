@@ -175,6 +175,14 @@ export default async function CotizacionPage({
               <p className="text-sm whitespace-pre-line">{c.condiciones}</p>
             </div>
           ) : null}
+          {c.terminos ? (
+            <div className="mt-6">
+              <h2 className="mb-2 text-lg font-semibold tracking-tight">
+                Términos y condiciones
+              </h2>
+              <p className="text-sm whitespace-pre-line">{c.terminos}</p>
+            </div>
+          ) : null}
           {c.notas ? (
             <div className="mt-6">
               <h2 className="mb-2 text-lg font-semibold tracking-tight">

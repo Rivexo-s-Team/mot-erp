@@ -94,6 +94,14 @@ export function camposCotizacion(contactos: Opcion[]): Campo[] {
         'Una nota por renglón; en el PDF salen numeradas después de "Precios más IVA" y la moneda.',
     },
     {
+      name: "terminos",
+      label: "Términos y condiciones",
+      tipo: "textoLargo",
+      opcional: true,
+      ayuda:
+        "Salen en el PDF en su propio apartado, un párrafo por renglón. Se propone el texto estándar de Catálogos; ajústalo a esta propuesta.",
+    },
+    {
       name: "notas",
       label: "Notas internas (no salen en el PDF)",
       tipo: "textoLargo",

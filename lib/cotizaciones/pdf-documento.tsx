@@ -94,6 +94,7 @@ const s = StyleSheet.create({
   nota: { flexDirection: "row", marginBottom: 2.5 },
   notaNumero: { width: 16 },
   notaTexto: { flex: 1, lineHeight: 1.35 },
+  termino: { lineHeight: 1.35, marginBottom: 3 },
   pie: {
     position: "absolute",
     bottom: 22,
@@ -205,6 +206,17 @@ function CotizacionPdf({ d }: { d: DatosPdf }) {
             </View>
           ))}
         </View>
+
+        {d.terminos.length > 0 ? (
+          <View style={s.seccion}>
+            <Text style={s.tituloSeccion}>Términos y condiciones</Text>
+            {d.terminos.map((parrafo, i) => (
+              <Text key={i} style={s.termino}>
+                {parrafo}
+              </Text>
+            ))}
+          </View>
+        ) : null}
 
         <View style={s.pie} fixed>
           <View style={s.pieFila}>

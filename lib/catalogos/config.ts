@@ -28,7 +28,8 @@ export type TablaCatalogo =
   | "canales_venta"
   | "motivos_perdida"
   | "cuentas_bancarias"
-  | "categorias_costo";
+  | "categorias_costo"
+  | "terminos_condiciones";
 
 export type Catalogo = {
   slug: string;
@@ -538,6 +539,36 @@ export const CATALOGOS: Catalogo[] = [
     columnas: [{ titulo: "Categoría", valor: (f) => texto(f.nombre) }],
     campos: [
       { name: "nombre", label: "Nombre", tipo: "texto", max: 80 },
+      campoOrden,
+      campoActivo,
+    ],
+  },
+  {
+    slug: "terminos-condiciones",
+    tabla: "terminos_condiciones",
+    titulo: "Términos y condiciones",
+    singular: "texto de términos y condiciones",
+    descripcion:
+      "Textos estándar para las cotizaciones. El primero activo (por orden) se propone en cada cotización nueva.",
+    permisoVer: "oportunidades.ver",
+    permisoEditar: "oportunidades.editar",
+    ordenarPor: ["orden", "nombre"],
+    nombre: (f) => texto(f.nombre),
+    columnas: [{ titulo: "Nombre", valor: (f) => texto(f.nombre) }],
+    campos: [
+      {
+        name: "nombre",
+        label: "Nombre",
+        tipo: "texto",
+        max: 80,
+        ayuda: "Para reconocerlo. Ejemplo: Renta de Robox.",
+      },
+      {
+        name: "texto",
+        label: "Texto",
+        tipo: "textoLargo",
+        ayuda: "Un párrafo por renglón. Así sale en el PDF de la cotización.",
+      },
       campoOrden,
       campoActivo,
     ],
