@@ -9,6 +9,7 @@ import {
   obtenerCaptura,
   obtenerOrden,
 } from "@/lib/ordenes/data";
+import { capturaVacia } from "@/lib/ordenes/captura";
 import { datosOrdenPdf } from "@/lib/ordenes/pdf-datos";
 import { generarPdfOrden } from "@/lib/ordenes/pdf-documento";
 
@@ -28,12 +29,15 @@ export async function GET(
   const o = await obtenerOrden(id);
   if (!o) return new NextResponse("No encontrado", { status: 404 });
 
-  const [{ captura }, { nombres }, direccion, equipo] = await Promise.all([
+  const [leida, { nombres }, direccion, equipo] = await Promise.all([
     obtenerCaptura(o.id),
     directorioTecnicos(),
     o.planta_id ? direccionDePlanta(o.planta_id) : null,
     o.equipo_cliente_id ? equipoParaPdf(o.equipo_cliente_id) : null,
   ]);
+  // Sin nada capturado, el reporte sale en blanco: lo que el sistema propone
+  // (serie y modelo del Robox) no es todavía una lectura de la visita.
+  const captura = leida.hayCaptura ? leida.captura : capturaVacia();
   const catalogos = await catalogosCaptura(captura);
 
   const datos = datosOrdenPdf({

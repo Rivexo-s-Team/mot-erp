@@ -30,7 +30,9 @@ export async function conteosDeInicio(sesion: Sesion): Promise<Conteos> {
       .select("id", { count: "exact", head: true })
       .eq("estado", estado)
       .is("deleted_at", null);
-    if (soloMias) q = q.eq("tecnico_id", soloMias);
+    // Las suyas: como técnico responsable o como acompañante.
+    if (soloMias)
+      q = q.or(`tecnico_id.eq.${soloMias},acompanante_id.eq.${soloMias}`);
     return q;
   };
   const cuenta = async (
@@ -159,7 +161,7 @@ export async function proximasVisitas(sesion: Sesion, limite = 5) {
     tienePermiso(sesion, "ordenes.editar") &&
     !tienePermiso(sesion, "ordenes.administrar")
   )
-    q = q.eq("tecnico_id", sesion.id);
+    q = q.or(`tecnico_id.eq.${sesion.id},acompanante_id.eq.${sesion.id}`);
   const { data, error } = await q;
   if (error) throw new Error("No se pudieron cargar las visitas.");
   return data;
