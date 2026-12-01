@@ -53,6 +53,7 @@ export type InformePortal = {
   folio: string;
   fecha_emision: string;
   observaciones: string | null;
+  interpretacion: string | null;
   recomienda_cambio_filtro: boolean;
   validado_at: string | null;
   contenido: ContenidoInforme;

@@ -1,6 +1,6 @@
 -- Portal de clientes: el cliente ve solo los informes publicados de su cuenta.
 begin;
-select plan(17);
+select plan(20);
 
 create schema pruebas;
 grant usage on schema pruebas to authenticated;
@@ -55,11 +55,13 @@ select pruebas.armar('b');
 insert into public.usuarios_portal (perfil_id, cuenta_id) values
   (pruebas.uid('cliente'), pruebas.id('cuenta_a')), (pruebas.uid('cliente_b'), pruebas.id('cuenta_b'));
 
+update public.muestras set expectativa = 'EXPECTATIVA-INTERNA' where id in (pruebas.id('muestra_a'), pruebas.id('muestra_b'));
+
 create function pruebas.informe(p text, p_folio text) returns void language plpgsql as $$
 declare v uuid;
 begin
-  insert into public.informes (folio, cuenta_id, planta_id, equipo_cliente_id, observaciones)
-  values (p_folio, pruebas.id('cuenta_' || p), pruebas.id('planta_' || p), pruebas.id('equipo_' || p), 'Aceite en buen estado')
+  insert into public.informes (folio, cuenta_id, planta_id, equipo_cliente_id, observaciones, interpretacion)
+  values (p_folio, pruebas.id('cuenta_' || p), pruebas.id('planta_' || p), pruebas.id('equipo_' || p), 'Aceite en buen estado', 'Puede seguir en servicio')
   returning id into v;
   insert into public.informe_muestras (informe_id, muestra_id, equipo_cliente_id)
   values (v, pruebas.id('muestra_' || p), pruebas.id('equipo_' || p));
@@ -115,6 +117,10 @@ select throws_ok(
   $$update public.informes set observaciones = 'otra', publicado_at = null where id = pruebas.id('inf_ZZ-A1')$$,
   'P0001', null, 'publicar o retirar no sirve para cambiar un informe validado'
 );
+select throws_ok(
+  $$update public.informes set interpretacion = 'otra' where id = pruebas.id('inf_ZZ-A1')$$,
+  'P0001', null, 'la interpretación queda fija al validar'
+);
 
 select pruebas.entrar('cliente');
 select is(
@@ -129,6 +135,14 @@ select is(
   (select row(j ->> 'folio', j ->> 'cliente', j ->> 'id_caso', j ->> 'elaboro', j -> 'direccion' ->> 'municipio')::text
    from public.portal_informe(pruebas.id('inf_ZZ-A1')) j),
   '(ZZ-A1,"ZZ Portal a",CASO-a,"Prueba laboratorio",Celaya)', 'y lo abre con lo que imprime su PDF'
+);
+select is(
+  public.portal_informe(pruebas.id('inf_ZZ-A1')) ->> 'interpretacion', 'Puede seguir en servicio',
+  'el cliente lee la interpretación del analista'
+);
+select ok(
+  public.portal_informe(pruebas.id('inf_ZZ-A1'))::text not like '%EXPECTATIVA-INTERNA%',
+  'la expectativa de la muestra no sale al portal'
 );
 select is(public.portal_informe(pruebas.id('inf_ZZ-B1')), null, 'no abre el informe publicado de otra cuenta');
 select is((select count(*)::int from public.informes), 0, 'no lee la tabla de informes');

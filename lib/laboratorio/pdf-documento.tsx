@@ -480,6 +480,14 @@ function InformePdf({ d }: { d: DatosPdfInforme }) {
           <Text style={s.observaciones}>
             {d.observaciones ?? "Sin observaciones."}
           </Text>
+          {d.interpretacion ? (
+            <>
+              <Text style={[s.tituloSeccion, { marginTop: 6 }]}>
+                Interpretación
+              </Text>
+              <Text style={s.observaciones}>{d.interpretacion}</Text>
+            </>
+          ) : null}
           {d.recomendacion ? (
             <Text style={[s.observaciones, s.fuerte, { marginTop: 4 }]}>
               {d.recomendacion}

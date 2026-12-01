@@ -126,6 +126,15 @@ export function camposMuestra(
       ayuda: "Por ejemplo: en operación, detenida, recién arrancada.",
     },
     {
+      name: "expectativa",
+      label: "Qué espera el cliente",
+      tipo: "textoLargo",
+      opcional: true,
+      max: 1000,
+      ayuda:
+        "La calidad que el cliente espera de esta muestra (por ejemplo, limpieza ISO 16/14/11 o quitar el agua). Sirve para comparar con el resultado; no sale en el informe.",
+    },
+    {
       name: "orden_id",
       label: "Orden de servicio en la que se tomó",
       tipo: "referencia",

@@ -24,6 +24,7 @@ const base = {
   id_caso: "",
   punto_muestreo: "",
   condicion_operacion: "",
+  expectativa: "",
   orden_id: "",
   oportunidad_id: "",
   notas: "",

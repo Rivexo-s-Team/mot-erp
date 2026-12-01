@@ -101,6 +101,16 @@ export default async function InformePortalPage({
             >
               {informe.observaciones ?? "Sin observaciones."}
             </p>
+            {informe.interpretacion ? (
+              <>
+                <h3 className="mt-4 mb-1 text-sm font-medium">
+                  Interpretación
+                </h3>
+                <p className="text-sm whitespace-pre-line">
+                  {informe.interpretacion}
+                </p>
+              </>
+            ) : null}
             {informe.recomienda_cambio_filtro ? (
               <p className="mt-3 text-sm font-medium">
                 Se recomienda cambiar el filtro del Robox.

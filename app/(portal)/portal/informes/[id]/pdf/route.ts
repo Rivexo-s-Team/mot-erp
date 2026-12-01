@@ -27,6 +27,7 @@ export async function GET(
       estado: "validado",
       fecha_emision: informe.fecha_emision,
       observaciones: informe.observaciones,
+      interpretacion: informe.interpretacion,
       recomienda_cambio_filtro: informe.recomienda_cambio_filtro,
       cliente: informe.cliente,
       planta: informe.planta,
