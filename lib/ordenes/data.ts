@@ -209,6 +209,8 @@ export async function obtenerCaptura(ordenId: string): Promise<{
   captura: Captura;
   /** Falso si lo que se devuelve es solo la propuesta inicial. */
   hayCaptura: boolean;
+  /** Contador de capturas de la orden (para detectar que otro teléfono guardó). */
+  version: number;
 }> {
   const supabase = await createClient();
   const [orden, lecturas, actividades, fallas, firmas, partes] =
@@ -216,7 +218,7 @@ export async function obtenerCaptura(ordenId: string): Promise<{
       supabase
         .from("ordenes_servicio")
         .select(
-          "id_caso, temperatura_aceite_c, volumen_reservorio_l, observaciones, robox_id, equipo_cliente_id, robox (numero_serie, modelo, version_programa), equipos_cliente (volumen_reservorio_l)",
+          "id_caso, temperatura_aceite_c, volumen_reservorio_l, observaciones, captura_version, robox_id, equipo_cliente_id, robox (numero_serie, modelo, version_programa), equipos_cliente (volumen_reservorio_l)",
         )
         .eq("id", ordenId)
         .maybeSingle(),
@@ -246,7 +248,8 @@ export async function obtenerCaptura(ordenId: string): Promise<{
     throw new Error("No se pudo cargar la captura de la orden.");
 
   const o = orden.data;
-  if (!o) return { captura: capturaVacia(), hayCaptura: false };
+  if (!o) return { captura: capturaVacia(), hayCaptura: false, version: 0 };
+  const version = o.captura_version;
 
   const captura = armarCaptura({
     orden: o,
@@ -269,7 +272,7 @@ export async function obtenerCaptura(ordenId: string): Promise<{
       o.volumen_reservorio_l,
       o.observaciones,
     ].some((v) => v !== null);
-  if (hayCaptura) return { captura, hayCaptura };
+  if (hayCaptura) return { captura, hayCaptura, version };
 
   // Propuesta inicial con lo que el sistema ya sabe.
   captura.volumen_reservorio_l = texto(o.equipos_cliente?.volumen_reservorio_l);
@@ -291,7 +294,7 @@ export async function obtenerCaptura(ordenId: string): Promise<{
       captura.id_caso = texto(data?.id_caso);
     }
   }
-  return { captura, hayCaptura };
+  return { captura, hayCaptura, version };
 }
 
 // Fotos de la visita ------------------------------------------------------------

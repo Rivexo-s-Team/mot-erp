@@ -252,6 +252,11 @@ export type Borrador = {
   pendiente: boolean;
   /** Cuándo se guardó en el teléfono (ISO). */
   guardado: string;
+  /**
+   * Contador de capturas de la orden sobre el que se trabajó. Si al enviar ya
+   * es otro, alguien más guardó. No lo traen los borradores anteriores.
+   */
+  base?: number;
 };
 
 export const claveBorrador = (ordenId: string) => `mot:captura:${ordenId}`;
@@ -281,7 +286,12 @@ export function leerBorrador(texto: string | null): Borrador | null {
         cliente: { ...base.firmas.cliente, ...c.firmas?.cliente },
       },
     };
-    return { captura, pendiente: b.pendiente, guardado: b.guardado };
+    return {
+      captura,
+      pendiente: b.pendiente,
+      guardado: b.guardado,
+      ...(typeof b.base === "number" ? { base: b.base } : {}),
+    };
   } catch {
     return null;
   }
@@ -294,10 +304,18 @@ export function leerBorrador(texto: string | null): Borrador | null {
 export function capturaInicial(
   delSistema: Captura,
   borrador: Borrador | null,
-): { captura: Captura; pendiente: boolean } {
+  /** Contador de capturas de la orden al abrir la pantalla. */
+  versionSistema: number | null = null,
+): { captura: Captura; pendiente: boolean; base: number | null } {
   return borrador?.pendiente
-    ? { captura: borrador.captura, pendiente: true }
-    : { captura: delSistema, pendiente: false };
+    ? // Lo pendiente se capturó sobre su propio contador, no sobre el de ahora:
+      // así se nota si alguien guardó mientras tanto.
+      {
+        captura: borrador.captura,
+        pendiente: true,
+        base: borrador.base ?? null,
+      }
+    : { captura: delSistema, pendiente: false, base: versionSistema };
 }
 
 /** Renglones de la base de los que se arma una captura. */

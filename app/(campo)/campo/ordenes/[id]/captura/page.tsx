@@ -30,7 +30,7 @@ export default async function CapturaPage({
     o.acompanante_id === sesion.id;
   if (!participa || o.estado !== "en_curso") redirect(`/campo/ordenes/${o.id}`);
 
-  const [{ captura }, { nombres }] = await Promise.all([
+  const [{ captura, version }, { nombres }] = await Promise.all([
     obtenerCaptura(o.id),
     directorioTecnicos(),
   ]);
@@ -52,6 +52,7 @@ export default async function CapturaPage({
       <CapturaForm
         ordenId={o.id}
         delSistema={captura}
+        versionSistema={version}
         actividades={catalogos.actividades}
         fallas={catalogos.fallas}
         partes={catalogos.partes}

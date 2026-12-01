@@ -250,6 +250,20 @@ describe("borrador en el teléfono", () => {
     expect(r.captura.observaciones).toBe("Capturado sin señal");
   });
 
+  it("lo pendiente conserva el contador sobre el que se capturó", () => {
+    const b = leerBorrador(
+      JSON.stringify({ captura: {}, pendiente: true, guardado, base: 3 }),
+    );
+    expect(b?.base).toBe(3);
+    // Aunque el sistema ya vaya en 5: así se detecta que alguien más guardó.
+    expect(capturaInicial(capturaVacia(), b, 5).base).toBe(3);
+    // Un borrador anterior a esta regla no trae contador: se guarda como antes.
+    const viejo = leerBorrador(
+      JSON.stringify({ captura: {}, pendiente: true, guardado }),
+    );
+    expect(capturaInicial(capturaVacia(), viejo, 5).base).toBeNull();
+  });
+
   it("si el borrador ya se envió, manda lo que hay en el sistema", () => {
     const sistema = rassini();
     const r = capturaInicial(sistema, {
@@ -257,7 +271,8 @@ describe("borrador en el teléfono", () => {
       pendiente: false,
       guardado,
     });
-    expect(r).toEqual({ captura: sistema, pendiente: false });
+    expect(r).toEqual({ captura: sistema, pendiente: false, base: null });
+    expect(capturaInicial(sistema, null, 4).base).toBe(4);
     expect(capturaInicial(sistema, null).captura).toBe(sistema);
   });
 });

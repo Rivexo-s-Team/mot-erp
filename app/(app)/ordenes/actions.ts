@@ -144,7 +144,9 @@ export async function cambiarEstadoOrden(
   redirect(volver === "campo" ? `/campo/ordenes/${id}` : `/ordenes/${id}`);
 }
 
-export type ResultadoCaptura = { ok: true } | { ok: false; error: string };
+export type ResultadoCaptura =
+  | { ok: true; version: number }
+  | { ok: false; error: string; conflicto?: true };
 
 /**
  * Guarda de una vez lo capturado en la visita. El celular la llama al
@@ -154,18 +156,38 @@ export type ResultadoCaptura = { ok: true } | { ok: false; error: string };
 export async function guardarCaptura(
   ordenId: string,
   captura: Captura,
+  /** Contador de capturas sobre el que se trabajó; null = guardar de todos modos. */
+  base: number | null,
+  /** Identificador del teléfono, para no rechazar sus propios reintentos. */
+  dispositivo: string,
 ): Promise<ResultadoCaptura> {
   await requirePermiso(PERMISO);
   if (!esId(ordenId)) return { ok: false, error: "Registro no válido." };
+  if (
+    (base !== null && !Number.isInteger(base)) ||
+    typeof dispositivo !== "string" ||
+    dispositivo.length > 64
+  )
+    return { ok: false, error: "Registro no válido." };
   const problema = problemaCaptura(captura);
   if (problema) return { ok: false, error: problema.mensaje };
 
   const supabase = await createClient();
-  const { error } = await supabase.rpc("guardar_captura_orden", {
+  const { data, error } = await supabase.rpc("guardar_captura_versionada", {
     p_orden: ordenId,
     p_captura: aCargaUtil(captura),
+    // null hace que la base no compare: "guardar lo mío de todos modos".
+    p_base: base as number,
+    p_dispositivo: dispositivo,
   });
   if (error) {
+    if (error.code === "MT001")
+      return {
+        ok: false,
+        conflicto: true,
+        error:
+          "Otra persona guardó cambios en esta orden después de que la abriste.",
+      };
     return {
       ok: false,
       error:
@@ -176,7 +198,7 @@ export async function guardarCaptura(
   }
   revalidatePath(`/ordenes/${ordenId}`);
   revalidatePath(`/campo/ordenes/${ordenId}`);
-  return { ok: true };
+  return { ok: true, version: data };
 }
 
 /**
