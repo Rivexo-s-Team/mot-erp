@@ -2446,6 +2446,8 @@ export type Database = {
       ordenes_servicio: {
         Row: {
           acompanante_id: string | null;
+          captura_dispositivo: string | null;
+          captura_version: number;
           contrato_id: string | null;
           created_at: string;
           created_by: string | null;
@@ -2473,6 +2475,8 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           acompanante_id?: string | null;
+          captura_dispositivo?: string | null;
+          captura_version?: number;
           contrato_id?: string | null;
           created_at?: string;
           created_by?: string | null;
@@ -2499,6 +2503,8 @@ export type Database = {
         };
         Update: {
           acompanante_id?: string | null;
+          captura_dispositivo?: string | null;
+          captura_version?: number;
           contrato_id?: string | null;
           created_at?: string;
           created_by?: string | null;
@@ -4115,6 +4121,15 @@ export type Database = {
       guardar_captura_orden: {
         Args: { p_captura: Json; p_orden: string };
         Returns: undefined;
+      };
+      guardar_captura_versionada: {
+        Args: {
+          p_base: number;
+          p_captura: Json;
+          p_dispositivo: string;
+          p_orden: string;
+        };
+        Returns: number;
       };
       guardar_resultados_muestra: {
         Args: { p_muestra: string; p_resultados: Json };

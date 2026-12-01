@@ -31,6 +31,8 @@ type Props = {
   ordenId: string;
   /** Lo que ya está guardado en el sistema (o la propuesta inicial). */
   delSistema: Captura;
+  /** Contador de capturas de la orden al abrir la pantalla. */
+  versionSistema: number;
   actividades: { id: string; nombre: string; llevaCantidad: boolean }[];
   fallas: { id: string; nombre: string }[];
   partes: { id: string; nombre: string; tipo: string }[];
@@ -47,6 +49,8 @@ type Estado =
   | { tipo: "telefono" }
   | { tipo: "enviando" }
   | { tipo: "sin_senal" }
+  /** Otro teléfono guardó antes: lo de aquí sigue en el teléfono. */
+  | { tipo: "conflicto" }
   | { tipo: "error"; mensaje: string };
 
 const TEXTO_ESTADO: Record<Exclude<Estado["tipo"], "error">, string> = {
@@ -54,6 +58,8 @@ const TEXTO_ESTADO: Record<Exclude<Estado["tipo"], "error">, string> = {
   telefono: "Guardado en este teléfono. Enviando…",
   enviando: "Enviando al sistema…",
   sin_senal: "Sin señal. Está guardado en este teléfono y se enviará solo.",
+  conflicto:
+    "Otra persona guardó cambios en esta orden. Lo tuyo sigue en este teléfono, sin enviar.",
 };
 
 const sinSuscripcion = () => () => {};
@@ -84,12 +90,33 @@ function leerLocal(ordenId: string): Borrador | null {
   }
 }
 
-function escribirLocal(ordenId: string, captura: Captura, pendiente: boolean) {
+/** Identificador de este teléfono: el sistema no rechaza sus propios reintentos. */
+function dispositivo(): string {
+  const clave = "mot:dispositivo";
+  try {
+    let id = window.localStorage.getItem(clave);
+    if (!id) {
+      id = crypto.randomUUID();
+      window.localStorage.setItem(clave, id);
+    }
+    return id;
+  } catch {
+    return "";
+  }
+}
+
+function escribirLocal(
+  ordenId: string,
+  captura: Captura,
+  pendiente: boolean,
+  base: number | null,
+) {
   try {
     const borrador: Borrador = {
       captura,
       pendiente,
       guardado: new Date().toISOString(),
+      ...(base === null ? {} : { base }),
     };
     window.localStorage.setItem(
       claveBorrador(ordenId),
@@ -103,6 +130,7 @@ function escribirLocal(ordenId: string, captura: Captura, pendiente: boolean) {
 function Formulario({
   ordenId,
   delSistema,
+  versionSistema,
   actividades,
   fallas,
   partes,
@@ -112,7 +140,7 @@ function Formulario({
 }: Props) {
   const uid = useId();
   const [inicio] = useState(() =>
-    capturaInicial(delSistema, leerLocal(ordenId)),
+    capturaInicial(delSistema, leerLocal(ordenId), versionSistema),
   );
   const [captura, setCaptura] = useState<Captura>(inicio.captura);
   // Parte elegida en la lista para agregarla a la orden.
@@ -124,44 +152,61 @@ function Formulario({
   const version = useRef(0);
   const ultima = useRef(inicio.captura);
   const enviando = useRef(false);
+  // Contador de capturas de la orden sobre el que se está trabajando.
+  const base = useRef<number | null>(inicio.base);
 
-  const enviar = useCallback(async () => {
-    if (enviando.current) return;
-    const problema = problemaCaptura(ultima.current);
-    if (problema) {
-      setEstado({
-        tipo: "error",
-        mensaje: `${problema.mensaje} Corrígelo para poder enviarlo.`,
-      });
-      return;
-    }
-    enviando.current = true;
-    const enviada = version.current;
-    const datos = ultima.current;
-    setEstado({ tipo: "enviando" });
-    try {
-      const r = await guardarCaptura(ordenId, datos);
-      if (!r.ok) {
-        setEstado({ tipo: "error", mensaje: r.error });
-      } else if (enviada === version.current) {
-        escribirLocal(ordenId, datos, false);
-        setEstado({ tipo: "sistema" });
-      } else {
-        // Hubo cambios mientras se enviaba: sigue pendiente.
-        setEstado({ tipo: "telefono" });
+  const enviar = useCallback(
+    async (forzar = false) => {
+      if (enviando.current) return;
+      const problema = problemaCaptura(ultima.current);
+      if (problema) {
+        setEstado({
+          tipo: "error",
+          mensaje: `${problema.mensaje} Corrígelo para poder enviarlo.`,
+        });
+        return;
       }
-    } catch {
-      setEstado({ tipo: "sin_senal" });
-    } finally {
-      enviando.current = false;
-    }
-  }, [ordenId]);
+      enviando.current = true;
+      const enviada = version.current;
+      const datos = ultima.current;
+      setEstado({ tipo: "enviando" });
+      try {
+        const r = await guardarCaptura(
+          ordenId,
+          datos,
+          forzar ? null : base.current,
+          dispositivo(),
+        );
+        if (!r.ok) {
+          setEstado(
+            r.conflicto
+              ? { tipo: "conflicto" }
+              : { tipo: "error", mensaje: r.error },
+          );
+        } else if (enviada === version.current) {
+          base.current = r.version;
+          escribirLocal(ordenId, datos, false, r.version);
+          setEstado({ tipo: "sistema" });
+        } else {
+          // Hubo cambios mientras se enviaba: sigue pendiente, ya sobre el contador nuevo.
+          base.current = r.version;
+          escribirLocal(ordenId, ultima.current, true, r.version);
+          setEstado({ tipo: "telefono" });
+        }
+      } catch {
+        setEstado({ tipo: "sin_senal" });
+      } finally {
+        enviando.current = false;
+      }
+    },
+    [ordenId],
+  );
 
   const cambiar = (siguiente: Captura) => {
     version.current += 1;
     ultima.current = siguiente;
     setCaptura(siguiente);
-    escribirLocal(ordenId, siguiente, true);
+    escribirLocal(ordenId, siguiente, true, base.current);
     setEstado({ tipo: "telefono" });
   };
 
@@ -183,9 +228,10 @@ function Formulario({
       if (!leerLocal(ordenId)?.pendiente) return;
       const datos = ultima.current;
       if (problemaCaptura(datos)) return;
-      void guardarCaptura(ordenId, datos)
+      void guardarCaptura(ordenId, datos, base.current, dispositivo())
         .then((r) => {
-          if (r.ok) escribirLocal(ordenId, datos, false);
+          // Si otro teléfono guardó antes, sigue pendiente: se resuelve al volver a abrir.
+          if (r.ok) escribirLocal(ordenId, datos, false, r.version);
         })
         .catch(() => {
           // Sin señal: sigue pendiente y se envía al volver a abrir la captura.
@@ -654,12 +700,51 @@ function Formulario({
           <p
             role="status"
             data-estado={estado.tipo}
-            className={`text-sm ${estado.tipo === "error" ? "text-destructive" : estado.tipo === "sin_senal" ? "font-medium" : "text-muted-foreground"}`}
+            className={`text-sm ${estado.tipo === "error" || estado.tipo === "conflicto" ? "text-destructive" : estado.tipo === "sin_senal" ? "font-medium" : "text-muted-foreground"}`}
           >
             {estado.tipo === "error"
               ? estado.mensaje
               : TEXTO_ESTADO[estado.tipo]}
           </p>
+          {estado.tipo === "conflicto" ? (
+            <div className="flex gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                className="h-11 flex-1"
+                onClick={() => {
+                  if (
+                    !window.confirm(
+                      "¿Descartar lo que capturaste en este teléfono y ver lo que guardó la otra persona?",
+                    )
+                  )
+                    return;
+                  try {
+                    window.localStorage.removeItem(claveBorrador(ordenId));
+                  } catch {
+                    // Sin almacenamiento no hay borrador que quitar.
+                  }
+                  window.location.reload();
+                }}
+              >
+                Ver lo del sistema
+              </Button>
+              <Button
+                type="button"
+                className="h-11 flex-1"
+                onClick={() => {
+                  if (
+                    window.confirm(
+                      "¿Guardar lo de este teléfono? Reemplaza lo que guardó la otra persona.",
+                    )
+                  )
+                    void enviar(true);
+                }}
+              >
+                Guardar lo mío
+              </Button>
+            </div>
+          ) : null}
           <div className="flex gap-2">
             <Link
               href={volverHref}
@@ -673,7 +758,12 @@ function Formulario({
             <Button
               type="submit"
               className="h-11 flex-1"
-              disabled={estado.tipo === "enviando" || estado.tipo === "sistema"}
+              disabled={
+                estado.tipo === "enviando" ||
+                estado.tipo === "sistema" ||
+                // Con otro teléfono de por medio se decide con los botones de arriba.
+                estado.tipo === "conflicto"
+              }
             >
               {estado.tipo === "sistema" ? "Guardado" : "Guardar ahora"}
             </Button>
