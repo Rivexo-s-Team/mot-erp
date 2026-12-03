@@ -277,6 +277,66 @@ describe("borrador en el teléfono", () => {
   });
 });
 
+describe("nombre de quien aún no firma", () => {
+  const orden = {
+    id_caso: null,
+    temperatura_aceite_c: null,
+    volumen_reservorio_l: null,
+    observaciones: null,
+  };
+  const filas = { lecturas: [], actividades: [], fallas: [], partes: [] };
+
+  it("recupera el nombre y el cargo escritos antes de firmar", () => {
+    const c = armarCaptura({
+      ...filas,
+      orden: {
+        ...orden,
+        firmantes: { cliente: { nombre: "Ana Ruiz", cargo: "Mantenimiento" } },
+      },
+      firmas: [],
+    });
+    expect(c.firmas.cliente).toMatchObject({
+      nombre: "Ana Ruiz",
+      cargo: "Mantenimiento",
+      trazos: [],
+    });
+    expect(c.firmas.tecnico.nombre).toBe("");
+    // Un nombre escrito no es una firma.
+    expect(faltantesParaCerrar(c, "visita")).toHaveLength(2);
+  });
+
+  it("si ya firmó, manda lo de la firma", () => {
+    const c = armarCaptura({
+      ...filas,
+      orden: {
+        ...orden,
+        firmantes: { tecnico: { nombre: "Otro", cargo: "" } },
+      },
+      firmas: [
+        {
+          rol: "tecnico",
+          nombre: "Tomás Técnico",
+          cargo: null,
+          fecha: "2026-11-02",
+          trazos: [[1, 1, 2, 2]],
+        },
+      ],
+    });
+    expect(c.firmas.tecnico.nombre).toBe("Tomás Técnico");
+  });
+
+  it("sin nada escrito o con un valor raro, queda vacío", () => {
+    for (const firmantes of [null, undefined, "x", { cliente: null }]) {
+      const c = armarCaptura({
+        ...filas,
+        orden: { ...orden, firmantes },
+        firmas: [],
+      });
+      expect(c.firmas.cliente.nombre).toBe("");
+    }
+  });
+});
+
 describe("armarCaptura", () => {
   it("arma la captura a partir de sus renglones guardados", () => {
     const c = armarCaptura({

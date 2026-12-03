@@ -325,6 +325,8 @@ export type FilasDeCaptura = {
     temperatura_aceite_c: string | number | null;
     volumen_reservorio_l: string | number | null;
     observaciones: string | null;
+    /** Nombre y cargo escritos de quien aún no dibuja su firma. */
+    firmantes?: unknown;
   };
   lecturas: Record<string, unknown>[];
   actividades: { actividad_id: string; cantidad: string | number | null }[];
@@ -366,6 +368,17 @@ export function armarCaptura(f: FilasDeCaptura): Captura {
       fecha: comoTexto(x.fecha),
       trazos: Array.isArray(x.trazos) ? (x.trazos as number[][]) : [],
     };
+  }
+  // Quien todavía no firma conserva el nombre y el cargo que ya escribió.
+  const firmantes = (f.orden.firmantes ?? {}) as Record<
+    string,
+    { nombre?: unknown; cargo?: unknown } | undefined
+  >;
+  for (const rol of ["tecnico", "cliente"] as const) {
+    const escrito = firmantes[rol];
+    if (!escrito || estaFirmada(captura.firmas[rol])) continue;
+    captura.firmas[rol].nombre = comoTexto(escrito.nombre);
+    captura.firmas[rol].cargo = comoTexto(escrito.cargo);
   }
   return captura;
 }
