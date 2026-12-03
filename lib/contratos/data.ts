@@ -90,7 +90,7 @@ export async function tarifasDeContrato(contratoId: string) {
   const { data, error } = await supabase
     .from("contrato_tarifas")
     .select(
-      "id, orden, concepto, unidad, precio, es_anticipo, equipo_cliente_id, orden_compra_id, notas, equipos_cliente (identificador, alias), ordenes_compra (numero)",
+      "id, orden, concepto, unidad, precio, es_anticipo, equipo_cliente_id, orden_compra_id, vigente_desde, vigente_hasta, notas, equipos_cliente (identificador, alias), ordenes_compra (numero)",
     )
     .eq("contrato_id", contratoId)
     .is("deleted_at", null)

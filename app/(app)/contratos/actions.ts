@@ -12,6 +12,7 @@ import {
   camposTarifa,
   partidasATarifas,
   validarContrato,
+  validarTarifa,
   validarOrdenCompra,
 } from "@/lib/contratos/campos";
 import { cotizacionAceptada, obtenerContrato } from "@/lib/contratos/data";
@@ -171,6 +172,8 @@ export async function guardarTarifa(
   if (!contrato) return { error: "El contrato ya no existe." };
 
   const campos = camposTarifa([], contrato.moneda);
+  const problema = validarTarifa(valores);
+  if (problema) return { error: problema.mensaje };
   const parsed = esquemaCampos(campos).safeParse(valores);
   if (!parsed.success) return { error: "Revisa los datos del formulario." };
 

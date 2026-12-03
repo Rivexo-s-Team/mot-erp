@@ -68,7 +68,7 @@ export type RentaDelMes = {
 export type ResumenRentas = {
   porGenerar: number;
   generadas: number;
-  /** Rentas por generar de contratos que empiezan o terminan dentro del mes. */
+  /** Rentas por generar que empiezan o terminan dentro del mes (por su contrato o por sus fechas). */
   parciales: number;
   /** Importe por generar, por moneda, en centavos enteros. */
   totales: { moneda: string; centavos: bigint }[];

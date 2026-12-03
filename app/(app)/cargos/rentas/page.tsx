@@ -125,8 +125,8 @@ export default async function RentasPage({
             {resumen.parciales > 0 ? (
               <p className="text-sm text-muted-foreground">
                 {resumen.parciales === 1
-                  ? "Un contrato empieza o termina"
-                  : `${resumen.parciales} rentas son de contratos que empiezan o terminan`}{" "}
+                  ? "Una renta empieza o termina"
+                  : `${resumen.parciales} rentas empiezan o terminan`}{" "}
                 dentro del mes: se cobra el mes completo y el cargo lo avisa
                 para que lo revises.
               </p>

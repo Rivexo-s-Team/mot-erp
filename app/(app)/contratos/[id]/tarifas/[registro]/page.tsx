@@ -59,6 +59,8 @@ export default async function TarifaPage({
       es_anticipo: tarifa.es_anticipo,
       equipo_cliente_id: tarifa.equipo_cliente_id,
       orden_compra_id: tarifa.orden_compra_id,
+      vigente_desde: tarifa.vigente_desde,
+      vigente_hasta: tarifa.vigente_hasta,
       orden: tarifa.orden,
       notas: tarifa.notas,
     },
@@ -85,7 +87,7 @@ export default async function TarifaPage({
             eliminar={
               tarifa ? eliminarTarifa.bind(null, c.id, tarifa.id) : undefined
             }
-            confirmarEliminar="¿Eliminar esta tarifa?"
+            confirmarEliminar="¿Eliminar esta tarifa? Hazlo solo si se capturó por error. Si es una renta que dejó de cobrarse, mejor ponle su último día en «Aplica hasta»: eliminada, ya no se cobra ni el mes que se debía."
           />
         </CardContent>
       </Card>

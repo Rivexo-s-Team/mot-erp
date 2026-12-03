@@ -662,6 +662,8 @@ export type Database = {
           precio: number;
           unidad: string;
           updated_at: string;
+          vigente_desde: string | null;
+          vigente_hasta: string | null;
         };
         ComputedFields: never;
         Insert: {
@@ -680,6 +682,8 @@ export type Database = {
           precio: number;
           unidad: string;
           updated_at?: string;
+          vigente_desde?: string | null;
+          vigente_hasta?: string | null;
         };
         Update: {
           concepto?: string;
@@ -697,6 +701,8 @@ export type Database = {
           precio?: number;
           unidad?: string;
           updated_at?: string;
+          vigente_desde?: string | null;
+          vigente_hasta?: string | null;
         };
         Relationships: [
           {
