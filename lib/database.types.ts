@@ -2458,6 +2458,7 @@ export type Database = {
           fecha_cierre: string | null;
           fecha_programada: string;
           fecha_real: string | null;
+          firmantes: Json | null;
           folio: string;
           id: string;
           id_caso: string | null;
@@ -2487,6 +2488,7 @@ export type Database = {
           fecha_cierre?: string | null;
           fecha_programada: string;
           fecha_real?: string | null;
+          firmantes?: Json | null;
           folio: string;
           id?: string;
           id_caso?: string | null;
@@ -2515,6 +2517,7 @@ export type Database = {
           fecha_cierre?: string | null;
           fecha_programada?: string;
           fecha_real?: string | null;
+          firmantes?: Json | null;
           folio?: string;
           id?: string;
           id_caso?: string | null;

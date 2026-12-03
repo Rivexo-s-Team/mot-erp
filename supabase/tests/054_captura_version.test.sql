@@ -1,6 +1,6 @@
 -- Captura desde dos teléfonos: el segundo en guardar recibe un aviso en lugar de pisar al primero.
 begin;
-select plan(11);
+select plan(15);
 
 create schema pruebas;
 grant usage on schema pruebas to authenticated;
@@ -96,6 +96,27 @@ select is(
 select throws_ok(
   $$select public.guardar_captura_versionada(pruebas.id('orden'), pruebas.captura(), 3, 'tel-A')$$,
   'MT001', null, 'y ahora es el primero quien recibe el aviso');
+
+-- Nombre de quien todavía no firma ----------------------------------------------
+select pruebas.entrar('tecnico');
+select public.guardar_captura_versionada(pruebas.id('orden'),
+  pruebas.captura() || '{"firmas": {"tecnico": {"nombre": "  Tomás  ", "cargo": "", "trazos": []},
+                                    "cliente": {"nombre": "Ana Ruiz", "cargo": "Mantenimiento", "trazos": []}}}'::jsonb,
+  null, 'tel-A');
+select is(
+  (select firmantes from public.ordenes_servicio where id = pruebas.id('orden')),
+  '{"tecnico": {"nombre": "Tomás", "cargo": ""}, "cliente": {"nombre": "Ana Ruiz", "cargo": "Mantenimiento"}}'::jsonb,
+  'el nombre y el cargo escritos se guardan aunque no haya firma');
+select is((select count(*)::int from public.os_firmas where orden_id = pruebas.id('orden')), 0,
+  'y no cuentan como firma');
+select public.guardar_captura_versionada(pruebas.id('orden'), pruebas.captura() - 'firmas', null, 'tel-A');
+select isnt((select firmantes from public.ordenes_servicio where id = pruebas.id('orden')), null,
+  'una captura sin la llave de firmas no los borra');
+select public.guardar_captura_versionada(pruebas.id('orden'),
+  pruebas.captura() || '{"firmas": {"tecnico": {"nombre": "", "trazos": []}, "cliente": {"nombre": "", "trazos": []}}}'::jsonb,
+  null, 'tel-A');
+select is((select firmantes from public.ordenes_servicio where id = pruebas.id('orden')), null,
+  'borrar los nombres los quita');
 
 -- Los permisos son los de siempre.
 select pruebas.entrar('tecnico_2');

@@ -218,7 +218,7 @@ export async function obtenerCaptura(ordenId: string): Promise<{
       supabase
         .from("ordenes_servicio")
         .select(
-          "id_caso, temperatura_aceite_c, volumen_reservorio_l, observaciones, captura_version, robox_id, equipo_cliente_id, robox (numero_serie, modelo, version_programa), equipos_cliente (volumen_reservorio_l)",
+          "id_caso, temperatura_aceite_c, volumen_reservorio_l, observaciones, captura_version, firmantes, robox_id, equipo_cliente_id, robox (numero_serie, modelo, version_programa), equipos_cliente (volumen_reservorio_l)",
         )
         .eq("id", ordenId)
         .maybeSingle(),
