@@ -45,7 +45,9 @@ export async function listarOportunidades(
     ).toISOString();
     query = query
       .or(
-        `etapa.not.in.(${ETAPAS_CERRADAS.join(",")}),fecha_cierre.gte.${desde}`,
+        // Una descartada con siguiente paso sigue en el tablero aunque sea vieja:
+        // ese seguimiento cuenta en Inicio y hay que poder encontrarlo.
+        `etapa.not.in.(${ETAPAS_CERRADAS.join(",")}),fecha_cierre.gte.${desde},and(etapa.eq.descartada,siguiente_paso_fecha.not.is.null)`,
       )
       .order("updated_at", { ascending: false });
   }

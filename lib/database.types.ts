@@ -3839,8 +3839,10 @@ export type Database = {
           created_by: string | null;
           deleted_at: string | null;
           equipo_cliente_id: string | null;
+          fecha_ancla: string;
           id: string;
           notas: string | null;
+          periodos: number;
           planta_id: string;
           proxima_fecha: string;
           robox_id: string | null;
@@ -3857,8 +3859,10 @@ export type Database = {
           created_by?: string | null;
           deleted_at?: string | null;
           equipo_cliente_id?: string | null;
+          fecha_ancla: string;
           id?: string;
           notas?: string | null;
+          periodos?: number;
           planta_id: string;
           proxima_fecha: string;
           robox_id?: string | null;
@@ -3874,8 +3878,10 @@ export type Database = {
           created_by?: string | null;
           deleted_at?: string | null;
           equipo_cliente_id?: string | null;
+          fecha_ancla?: string;
           id?: string;
           notas?: string | null;
+          periodos?: number;
           planta_id?: string;
           proxima_fecha?: string;
           robox_id?: string | null;
