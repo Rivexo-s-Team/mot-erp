@@ -93,7 +93,7 @@ select is(
 );
 select is(
   (select row(importe, moneda, notas)::text from public.cargos where concepto like 'Renta Robox 3%'),
-  '(5000.00,MXN,"El contrato empieza o termina dentro de este mes: revisa si se cobra completo.")',
+  '(5000.00,MXN,"El contrato o esta renta empieza o termina dentro de este mes: revisa si se cobra completo.")',
   'el mes incompleto se cobra completo y lo avisa'
 );
 select is(public.generar_rentas_mes('2037-03-01'), 0, 'pedirlo otra vez no duplica nada');

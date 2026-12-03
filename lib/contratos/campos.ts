@@ -229,6 +229,22 @@ export function camposTarifa(
           : "Déjalo en Ninguno si el cliente no exige orden de compra.",
     },
     {
+      name: "vigente_desde",
+      label: "Aplica desde",
+      tipo: "fecha",
+      opcional: true,
+      ayuda:
+        "Solo para rentas mensuales. Si la renta se agrega a medio contrato (por ejemplo, otro Robox), pon el día en que empieza: así no se cobra de meses anteriores. Vacío = desde el inicio del contrato.",
+    },
+    {
+      name: "vigente_hasta",
+      label: "Aplica hasta",
+      tipo: "fecha",
+      opcional: true,
+      ayuda:
+        "Solo para rentas mensuales. Si la renta deja de cobrarse (se retiró el Robox), pon su último día en lugar de eliminarla: así se sigue cobrando lo que ya se debía. Vacío = mientras dure el contrato.",
+    },
+    {
       name: "orden",
       label: "Orden en la lista",
       tipo: "entero",
@@ -236,6 +252,35 @@ export function camposTarifa(
     },
     { name: "notas", label: "Notas", tipo: "textoLargo", opcional: true },
   ];
+}
+
+/** Las fechas de una tarifa son de las rentas mensuales y van en orden. */
+export const validarTarifa: Validador = (v) => {
+  if (v.unidad !== "mes" && (v.vigente_desde || v.vigente_hasta))
+    return {
+      campo: v.vigente_desde ? "vigente_desde" : "vigente_hasta",
+      mensaje:
+        "Las fechas solo aplican a las rentas mensuales. Déjalas vacías en esta tarifa.",
+    };
+  if (v.vigente_desde && v.vigente_hasta && v.vigente_hasta < v.vigente_desde)
+    return {
+      campo: "vigente_hasta",
+      mensaje: "El último día no puede ser anterior al primero.",
+    };
+  return null;
+};
+
+export type EstadoDeTarifa = "vigente" | "futura" | "terminada";
+
+/** Si la tarifa aplica hoy, todavía no empieza o ya terminó, según sus fechas. */
+export function estadoDeTarifa(
+  desde: string | null,
+  hasta: string | null,
+  hoy: string,
+): EstadoDeTarifa {
+  if (desde !== null && desde > hoy) return "futura";
+  if (hasta !== null && hasta < hoy) return "terminada";
+  return "vigente";
 }
 
 export type PartidaCotizada = {

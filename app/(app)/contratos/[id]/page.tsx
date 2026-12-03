@@ -14,6 +14,7 @@ import { listarVisitas } from "@/lib/agenda/data";
 import { requirePermiso, tienePermiso } from "@/lib/auth/session";
 import {
   avisoDeCierre,
+  estadoDeTarifa,
   etiqueta,
   ordenVencida,
   pendientesDeCierre,
@@ -347,6 +348,28 @@ export default async function ContratoPage({
                             ? ` · OC ${t.ordenes_compra.numero}`
                             : ""}
                         </p>
+                        {t.vigente_desde || t.vigente_hasta ? (
+                          <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                            {textoVigencia(
+                              t.vigente_desde,
+                              t.vigente_hasta,
+                              formatDia,
+                            )}
+                            {estadoDeTarifa(
+                              t.vigente_desde,
+                              t.vigente_hasta,
+                              hoy,
+                            ) === "terminada" ? (
+                              <Badge variant="neutro">Ya no se cobra</Badge>
+                            ) : estadoDeTarifa(
+                                t.vigente_desde,
+                                t.vigente_hasta,
+                                hoy,
+                              ) === "futura" ? (
+                              <Badge variant="secondary">Aún no empieza</Badge>
+                            ) : null}
+                          </p>
+                        ) : null}
                         {t.notas ? (
                           <p className="text-sm whitespace-pre-line">
                             {t.notas}
