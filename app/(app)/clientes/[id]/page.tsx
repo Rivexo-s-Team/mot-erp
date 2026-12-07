@@ -1,3 +1,4 @@
+import { BotonConfirmar } from "@/components/boton-confirmar";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -5,7 +6,7 @@ import { z } from "zod";
 import { EstadoContratoBadge } from "@/components/contrato-estado-badge";
 import { PageHeader } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { resumenCredito } from "@/lib/facturacion/credito";
 import {
@@ -306,9 +307,17 @@ export default async function CuentaPage({
                   )}
                   className="pt-1"
                 >
-                  <Button type="submit" variant="outline" size="sm">
+                  <BotonConfirmar
+                    variant="outline"
+                    size="sm"
+                    confirmar={
+                      u.activo
+                        ? `¿Quitar el acceso al portal a ${u.nombre}? Ya no podrá entrar.`
+                        : `¿Reactivar el acceso al portal de ${u.nombre}?`
+                    }
+                  >
                     {u.activo ? "Quitar acceso" : "Reactivar acceso"}
-                  </Button>
+                  </BotonConfirmar>
                 </form>
               </Tarjeta>
             ))}

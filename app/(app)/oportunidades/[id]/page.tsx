@@ -1,3 +1,4 @@
+import { BotonConfirmar } from "@/components/boton-confirmar";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
@@ -320,9 +321,13 @@ export default async function OportunidadPage({
                       </div>
                       {edita ? (
                         <form action={quitarAdjunto.bind(null, o.id, a.id)}>
-                          <Button type="submit" variant="ghost" size="sm">
+                          <BotonConfirmar
+                            variant="ghost"
+                            size="sm"
+                            confirmar="¿Quitar este archivo de la oportunidad?"
+                          >
                             Quitar
-                          </Button>
+                          </BotonConfirmar>
                         </form>
                       ) : null}
                     </Card>

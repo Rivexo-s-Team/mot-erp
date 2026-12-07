@@ -1,3 +1,4 @@
+import { BotonConfirmar } from "@/components/boton-confirmar";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -449,14 +450,14 @@ export default async function FacturaPage({
                           Descripción y claves
                         </Link>
                         <form action={quitarConcepto.bind(null, f.id, c.id)}>
-                          <Button
-                            type="submit"
+                          <BotonConfirmar
                             variant="ghost"
                             size="sm"
                             className="h-8"
+                            confirmar="¿Quitar este concepto de la factura? Su cargo vuelve a quedar pendiente de facturar."
                           >
                             Quitar de la factura
-                          </Button>
+                          </BotonConfirmar>
                         </form>
                       </div>
                     ) : null}
