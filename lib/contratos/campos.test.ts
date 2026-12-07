@@ -6,6 +6,8 @@ import {
 } from "@/lib/forms/campos";
 import {
   avisoDeCierre,
+  estadoDeTarifa,
+  validarTarifa,
   camposContrato,
   camposOrdenCompra,
   camposTarifa,
@@ -258,5 +260,47 @@ describe("cierre del contrato", () => {
         "todavía tiene 2 Robox asignados y 1 visita recurrente activa",
       );
     }
+  });
+});
+
+describe("tarifas con fechas", () => {
+  const base = { unidad: "mes", vigente_desde: "", vigente_hasta: "" };
+
+  it("las fechas son opcionales y van en orden", () => {
+    expect(validarTarifa(base)).toBeNull();
+    expect(
+      validarTarifa({
+        ...base,
+        vigente_desde: "2026-12-01",
+        vigente_hasta: "2027-03-31",
+      }),
+    ).toBeNull();
+    expect(
+      validarTarifa({
+        ...base,
+        vigente_desde: "2026-12-01",
+        vigente_hasta: "2026-11-30",
+      })?.campo,
+    ).toBe("vigente_hasta");
+  });
+
+  it("solo las rentas mensuales llevan fechas", () => {
+    expect(
+      validarTarifa({ ...base, unidad: "litro", vigente_desde: "2026-12-01" })
+        ?.campo,
+    ).toBe("vigente_desde");
+    expect(
+      validarTarifa({ ...base, unidad: "unico", vigente_hasta: "2026-12-01" })
+        ?.campo,
+    ).toBe("vigente_hasta");
+    expect(validarTarifa({ ...base, unidad: "litro" })).toBeNull();
+  });
+
+  it("dice si la tarifa aplica hoy, aún no empieza o ya terminó", () => {
+    const hoy = "2026-12-03";
+    expect(estadoDeTarifa(null, null, hoy)).toBe("vigente");
+    expect(estadoDeTarifa("2026-12-03", "2026-12-03", hoy)).toBe("vigente");
+    expect(estadoDeTarifa("2026-12-04", null, hoy)).toBe("futura");
+    expect(estadoDeTarifa(null, "2026-12-02", hoy)).toBe("terminada");
   });
 });
