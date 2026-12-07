@@ -1,5 +1,5 @@
+import { BotonConfirmar } from "@/components/boton-confirmar";
 import { EvidenciaUploader } from "@/components/evidencia-uploader";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { TIPOS_EVIDENCIA } from "@/lib/archivos/config";
 import type { Evidencia } from "@/lib/ordenes/data";
@@ -54,9 +54,13 @@ export function OrdenEvidencias({ ordenId, evidencias, editable }: Props) {
                   <p className="text-sm">{etiqueta(e.tipo)}</p>
                   {editable ? (
                     <form action={quitarEvidencia.bind(null, ordenId, e.id)}>
-                      <Button type="submit" variant="ghost" size="sm">
+                      <BotonConfirmar
+                        variant="ghost"
+                        size="sm"
+                        confirmar="¿Quitar esta foto de la orden?"
+                      >
                         Quitar
-                      </Button>
+                      </BotonConfirmar>
                     </form>
                   ) : null}
                 </div>

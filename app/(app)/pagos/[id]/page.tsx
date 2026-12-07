@@ -1,3 +1,4 @@
+import { BotonConfirmar } from "@/components/boton-confirmar";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -239,14 +240,14 @@ export default async function PagoPage({
                     </p>
                     {edita && !p.rep_uuid && !esAnticipo ? (
                       <form action={quitarAplicacion.bind(null, p.id, a.id)}>
-                        <Button
-                          type="submit"
+                        <BotonConfirmar
                           variant="ghost"
                           size="sm"
                           className="h-8"
+                          confirmar="¿Quitar este pago de la factura? El importe vuelve a quedar por aplicar y la factura recupera ese saldo."
                         >
                           Quitar de esta factura
-                        </Button>
+                        </BotonConfirmar>
                       </form>
                     ) : null}
                   </Card>
@@ -312,11 +313,20 @@ export default async function PagoPage({
 
         {edita && !p.rep_uuid ? (
           <form action={eliminarPago.bind(null, p.id)}>
-            <Button type="submit" variant="ghost" size="sm" className="h-8">
+            <BotonConfirmar
+              variant="ghost"
+              size="sm"
+              className="h-8"
+              confirmar={
+                esAnticipo
+                  ? "¿Deshacer esta aplicación de anticipo? La factura recupera ese saldo."
+                  : "¿Eliminar este pago? Se quitan también sus aplicaciones y las facturas recuperan su saldo."
+              }
+            >
               {esAnticipo
                 ? "Deshacer esta aplicación de anticipo"
                 : "Eliminar este pago (se capturó por error)"}
-            </Button>
+            </BotonConfirmar>
           </form>
         ) : null}
       </div>
