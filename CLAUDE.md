@@ -177,6 +177,7 @@ Alejandro (Rivexo) dirige el proyecto. Es ingeniero mecatrónico, no programador
 - Ruta de navegación: las fichas no llevan botón de "regresar"; pasan `migas` a `PageHeader` (de lo general a lo particular, sin la pantalla actual). Los botones del encabezado son solo acciones.
 - Listas: en celular son tarjetas; en escritorio, tabla (`components/tabla-lista.tsx`, que solo se muestra desde `lg`; las tarjetas llevan `lg:hidden`). El buscador es `components/busqueda.tsx` (formulario que recarga con `?q=`) y se filtra en el servidor con `coincide` (`lib/buscar.ts`, sin acentos ni mayúsculas, con pruebas). En pruebas de navegador hay dos versiones de cada lista: apunta a la visible.
 - Tablero de oportunidades: quien edita arrastra una tarjeta a otra etapa (`app/(app)/oportunidades/tablero-arrastre.tsx`, acción `moverEtapa`). Soltarla en "Perdida" lleva a su ficha, porque ahí se captura el motivo. En celular no hay arrastre: se cambia desde la ficha.
+- Fichas: los datos van en un `<dl>` de dos columnas también en celular (etiqueta y valor en el mismo renglón); copia las clases de una ficha existente (ej. `app/(app)/contratos/[id]/page.tsx`). Los íconos del menú están en `components/layout/iconos.ts` (los usan la barra lateral e Inicio).
 - Tema claro. Cada pantalla se revisa en celular (390 px) y en escritorio antes de darla por terminada.
 
 ## Forma de trabajo

@@ -135,7 +135,7 @@ export default async function RoboxPage({ params }: PageProps<"/flota/[id]">) {
             <CardContent>
               {actual ? (
                 <>
-                  <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
+                  <dl className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-4 gap-y-2 text-sm sm:grid-cols-[auto_1fr] sm:gap-x-6 [&>dd]:min-w-0 [&>dd]:break-words">
                     <dt className="text-muted-foreground">Cliente</dt>
                     <dd>
                       <Link
@@ -306,7 +306,7 @@ export default async function RoboxPage({ params }: PageProps<"/flota/[id]">) {
               <CardTitle>Datos del equipo</CardTitle>
             </CardHeader>
             <CardContent>
-              <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
+              <dl className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-4 gap-y-2 text-sm sm:grid-cols-[auto_1fr] sm:gap-x-6 [&>dd]:min-w-0 [&>dd]:break-words">
                 {datos.map(([titulo, valor]) => (
                   <div key={titulo} className="contents">
                     <dt className="text-muted-foreground">{titulo}</dt>

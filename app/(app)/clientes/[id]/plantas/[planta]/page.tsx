@@ -50,7 +50,7 @@ export default async function PlantaPage({
         ) : null}
       </PageHeader>
 
-      <dl className="mb-8 grid max-w-3xl gap-x-6 gap-y-1 text-sm sm:grid-cols-[auto_1fr]">
+      <dl className="mb-8 grid max-w-3xl grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-4 gap-y-1 text-sm sm:grid-cols-[auto_1fr] sm:gap-x-6 [&>dd]:min-w-0 [&>dd]:break-words">
         <Dato titulo="Dirección">
           {direccionPlanta(planta) || "Sin dirección"}
         </Dato>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TablaLista } from "@/components/tabla-lista";
 import { EstadoRoboxBadge } from "@/components/flota-estado-badge";
 import { PageHeader } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
@@ -105,44 +106,78 @@ export default async function FlotaPage({ searchParams }: PageProps<"/flota">) {
             : "No hay Robox que coincidan con ese filtro."}
         </Card>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {robox.map((r) => (
-            <li key={r.id}>
-              <Link href={`/flota/${r.id}`} className="block h-full">
-                <Card className="h-full gap-1 px-4 py-3 transition-colors hover:border-primary/40 hover:bg-accent/40">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <p className="font-medium tabular-nums">{r.numero_serie}</p>
-                    <div className="flex flex-wrap justify-end gap-1">
-                      {alertas.has(r.id) ? (
-                        <Badge variant="destructive">Cambiar filtro</Badge>
-                      ) : null}
-                      <EstadoRoboxBadge estado={r.estado} />
+        <>
+          <TablaLista
+            filas={robox}
+            clave={(r) => r.id}
+            href={(r) => `/flota/${r.id}`}
+            columnas={[
+              { titulo: "Número de serie", celda: (r) => r.numero_serie },
+              { titulo: "Modelo", celda: (r) => r.modelo ?? "—" },
+              { titulo: "Programa", celda: (r) => r.version_programa ?? "—" },
+              {
+                titulo: "Ubicación",
+                celda: (r) => {
+                  const u = ubicacion.get(r.id);
+                  return u
+                    ? [u.cuenta, u.planta, u.tanque].filter(Boolean).join(" · ")
+                    : "—";
+                },
+              },
+              {
+                titulo: "Estado",
+                celda: (r) => (
+                  <span className="flex flex-wrap gap-1">
+                    <EstadoRoboxBadge estado={r.estado} />
+                    {alertas.has(r.id) ? (
+                      <Badge variant="destructive">Cambiar filtro</Badge>
+                    ) : null}
+                  </span>
+                ),
+              },
+            ]}
+          />
+          <ul className="grid gap-3 sm:grid-cols-2 lg:hidden">
+            {robox.map((r) => (
+              <li key={r.id}>
+                <Link href={`/flota/${r.id}`} className="block h-full">
+                  <Card className="h-full gap-1 px-4 py-3 transition-colors hover:border-primary/40 hover:bg-accent/40">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <p className="font-medium tabular-nums">
+                        {r.numero_serie}
+                      </p>
+                      <div className="flex flex-wrap justify-end gap-1">
+                        {alertas.has(r.id) ? (
+                          <Badge variant="destructive">Cambiar filtro</Badge>
+                        ) : null}
+                        <EstadoRoboxBadge estado={r.estado} />
+                      </div>
                     </div>
-                  </div>
-                  <p className="text-sm text-muted-foreground">
-                    {[
-                      r.modelo ? `Modelo ${r.modelo}` : null,
-                      r.version_programa
-                        ? `Programa ${r.version_programa}`
-                        : null,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ") || "Sin modelo ni versión registrados"}
-                  </p>
-                  {ubicacion.has(r.id) ? (
-                    <p className="text-sm">
-                      {ubicacion.get(r.id)?.cuenta} ·{" "}
-                      {ubicacion.get(r.id)?.planta}
-                      {ubicacion.get(r.id)?.tanque
-                        ? ` · ${ubicacion.get(r.id)?.tanque}`
-                        : ""}
+                    <p className="text-sm text-muted-foreground">
+                      {[
+                        r.modelo ? `Modelo ${r.modelo}` : null,
+                        r.version_programa
+                          ? `Programa ${r.version_programa}`
+                          : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ") || "Sin modelo ni versión registrados"}
                     </p>
-                  ) : null}
-                </Card>
-              </Link>
-            </li>
-          ))}
-        </ul>
+                    {ubicacion.has(r.id) ? (
+                      <p className="text-sm">
+                        {ubicacion.get(r.id)?.cuenta} ·{" "}
+                        {ubicacion.get(r.id)?.planta}
+                        {ubicacion.get(r.id)?.tanque
+                          ? ` · ${ubicacion.get(r.id)?.tanque}`
+                          : ""}
+                      </p>
+                    ) : null}
+                  </Card>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </>
   );
