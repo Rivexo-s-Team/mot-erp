@@ -57,7 +57,7 @@ export default async function RenglonBitacoraPage({
       <div className="space-y-6">
         <Card className="max-w-xl">
           <CardContent>
-            <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
+            <dl className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-4 gap-y-2 text-sm sm:grid-cols-[auto_1fr] sm:gap-x-6 [&>dd]:min-w-0 [&>dd]:break-words">
               {datos.map(([nombre, valor]) => (
                 <div key={nombre} className="contents">
                   <dt className="text-muted-foreground">{nombre}</dt>

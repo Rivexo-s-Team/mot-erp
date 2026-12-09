@@ -43,6 +43,9 @@ import { formatImporte, hoyEnMexico } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Dirección" };
 
+/** "diciembre", sin el año: el título de la cifra debe caber en un renglón. */
+const soloMes = (mes: string) => nombreMesLargo(mes).split(" de ")[0];
+
 export default async function DireccionPage({
   searchParams,
 }: PageProps<"/direccion">) {
@@ -158,15 +161,24 @@ export default async function DireccionPage({
               </h2>
               <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
                 <Cifra
-                  titulo={`Facturado en ${nombreMesLargo(mesActual)}`}
+                  titulo={`Facturado en ${soloMes(mesActual)}`}
                   valor={importe(actual?.facturado)}
-                  nota={`Sin IVA · ${actual?.facturas ?? 0} ${actual?.facturas === 1 ? "factura" : "facturas"}. ${nombreMesLargo(mesAnterior)}: ${importe(anterior?.facturado)}`}
+                  nota={
+                    <>
+                      Sin IVA · {actual?.facturas ?? 0}{" "}
+                      {actual?.facturas === 1 ? "factura" : "facturas"}
+                      <span className="block">
+                        En {soloMes(mesAnterior)}:{" "}
+                        {importe(anterior?.facturado)}
+                      </span>
+                    </>
+                  }
                   href="/facturas"
                 />
                 <Cifra
-                  titulo={`Cobrado en ${nombreMesLargo(mesActual)}`}
+                  titulo={`Cobrado en ${soloMes(mesActual)}`}
                   valor={importe(actual?.cobrado)}
-                  nota={`${nombreMesLargo(mesAnterior)}: ${importe(anterior?.cobrado)}`}
+                  nota={`En ${soloMes(mesAnterior)}: ${importe(anterior?.cobrado)}`}
                   href="/pagos"
                 />
                 <Cifra

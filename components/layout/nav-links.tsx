@@ -1,59 +1,10 @@
 "use client";
 
-import {
-  Banknote,
-  BookOpen,
-  Building2,
-  HandCoins,
-  Wallet,
-  Home,
-  CalendarDays,
-  ClipboardList,
-  Cpu,
-  KanbanSquare,
-  Package,
-  FileChartColumn,
-  FileText,
-  FlaskConical,
-  Receipt,
-  ScrollText,
-  ShieldCheck,
-  Smartphone,
-  SlidersHorizontal,
-  ChartColumn,
-  History,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { estaActiva, type GrupoMenu, type IconoMenu } from "@/lib/navegacion";
-
-const ICONOS: Record<IconoMenu, LucideIcon> = {
-  inicio: Home,
-  clientes: Building2,
-  oportunidades: KanbanSquare,
-  contratos: ScrollText,
-  flota: Cpu,
-  inventario: Package,
-  documentos: ShieldCheck,
-  cargos: Receipt,
-  facturas: FileText,
-  pagos: Banknote,
-  cobranza: HandCoins,
-  costos: Wallet,
-  muestras: FlaskConical,
-  informes: FileChartColumn,
-  agenda: CalendarDays,
-  ordenes: ClipboardList,
-  campo: Smartphone,
-  catalogos: BookOpen,
-  parametros: SlidersHorizontal,
-  usuarios: Users,
-  bitacora: History,
-  direccion: ChartColumn,
-};
+import { estaActiva, type GrupoMenu } from "@/lib/navegacion";
+import { ICONOS } from "./iconos";
 
 type NavLinksProps = {
   menu: GrupoMenu[];

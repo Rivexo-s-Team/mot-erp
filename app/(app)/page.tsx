@@ -1,4 +1,6 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { ICONOS } from "@/components/layout/iconos";
 import { PageHeader } from "@/components/layout/page-header";
 import {
   Card,
@@ -11,9 +13,25 @@ import { requireSesion } from "@/lib/auth/session";
 import { formatDia, hoyEnMexico } from "@/lib/format";
 import { conteosDeInicio, proximasVisitas } from "@/lib/inicio/data";
 import { pendientes } from "@/lib/inicio/pendientes";
-import { menuPara } from "@/lib/navegacion";
+import { menuPara, type IconoMenu } from "@/lib/navegacion";
+
+/** Ícono de cada tarjeta de "Por atender": el del módulo al que lleva. */
+const ICONO_PENDIENTE: Record<string, IconoMenu> = {
+  visitas: "agenda",
+  en_curso: "ordenes",
+  filtros: "flota",
+  muestras: "muestras",
+  informes: "informes",
+  oportunidades: "oportunidades",
+  seguimientos: "oportunidades",
+  cargos: "cargos",
+  cobranza: "cobranza",
+};
 
 const DESCRIPCIONES: Record<string, string> = {
+  "/direccion": "Ingresos, cobranza, ventas y operación de un vistazo.",
+  "/costos": "Gastos de MOT por Robox, por planta o generales.",
+  "/bitacora": "Quién cambió qué y cuándo en los datos sensibles.",
   "/clientes": "Cuentas, plantas, razones sociales y contactos.",
   "/oportunidades": "Ventas en curso por etapa, con sus actividades.",
   "/contratos": "Lo negociado con cada planta: tipo, vigencia y tarifas.",
@@ -72,25 +90,34 @@ export default async function InicioPage() {
             Por atender
           </h2>
           <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {tarjetas.map((t) => (
-              <li key={t.clave}>
-                <Link href={t.href} className="block h-full">
-                  <Card className="h-full gap-1 px-4 py-3 transition-colors hover:border-primary/40 hover:bg-accent/40">
-                    <p className="text-sm text-muted-foreground">{t.titulo}</p>
-                    <p
-                      className={`text-3xl font-semibold tabular-nums ${t.valor > 0 ? color[t.tono] : "text-muted-foreground"}`}
-                    >
-                      {t.valor}
-                    </p>
-                    <p
-                      className={`text-sm ${t.tono === "peligro" ? "font-medium text-destructive" : "text-muted-foreground"}`}
-                    >
-                      {t.detalle}
-                    </p>
-                  </Card>
-                </Link>
-              </li>
-            ))}
+            {tarjetas.map((t) => {
+              const Icono = ICONOS[ICONO_PENDIENTE[t.clave] ?? "inicio"];
+              return (
+                <li key={t.clave}>
+                  <Link href={t.href} className="group block h-full">
+                    <Card className="h-full gap-1 px-4 py-3 transition-all hover:border-primary/40 hover:shadow-md">
+                      <p className="flex items-start justify-between gap-2 text-sm text-muted-foreground">
+                        <span>{t.titulo}</span>
+                        <Icono
+                          aria-hidden
+                          className="mt-0.5 size-4 shrink-0 text-muted-foreground/60 transition-colors group-hover:text-primary"
+                        />
+                      </p>
+                      <p
+                        className={`text-3xl font-semibold tabular-nums ${t.valor > 0 ? color[t.tono] : "text-muted-foreground"}`}
+                      >
+                        {t.valor}
+                      </p>
+                      <p
+                        className={`text-sm ${t.tono === "peligro" ? "font-medium text-destructive" : "text-muted-foreground"}`}
+                      >
+                        {t.detalle}
+                      </p>
+                    </Card>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ) : null}
@@ -130,18 +157,30 @@ export default async function InicioPage() {
       ) : null}
       {accesos.length > 0 ? (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {accesos.map((e) => (
-            <li key={e.href}>
-              <Link href={e.href} className="block h-full">
-                <Card className="h-full transition-colors hover:border-primary/40 hover:bg-accent/40">
-                  <CardHeader>
-                    <CardTitle>{e.label}</CardTitle>
-                    <CardDescription>{DESCRIPCIONES[e.href]}</CardDescription>
-                  </CardHeader>
-                </Card>
-              </Link>
-            </li>
-          ))}
+          {accesos.map((e) => {
+            const Icono = ICONOS[e.icono];
+            return (
+              <li key={e.href}>
+                <Link href={e.href} className="group block h-full">
+                  <Card className="h-full transition-all hover:border-primary/40 hover:shadow-md">
+                    <CardHeader className="grid-cols-[auto_1fr_auto] items-start gap-x-3">
+                      <span className="row-span-2 flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <Icono aria-hidden className="size-4.5" />
+                      </span>
+                      <CardTitle>{e.label}</CardTitle>
+                      <ArrowRight
+                        aria-hidden
+                        className="size-4 text-muted-foreground/40 transition-all group-hover:translate-x-0.5 group-hover:text-primary"
+                      />
+                      <CardDescription className="col-span-2 col-start-2">
+                        {DESCRIPCIONES[e.href]}
+                      </CardDescription>
+                    </CardHeader>
+                  </Card>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       ) : null}
     </>

@@ -120,18 +120,20 @@ export default async function OportunidadesPage({
                   etapa={etapa.value}
                   nombre={etapa.label}
                   activa={edita}
-                  className={grupo.length > 1 ? "lg:min-h-28" : "lg:min-h-40"}
+                  className={grupo.length > 1 ? "lg:min-h-20" : "lg:min-h-40"}
                 >
                   <h2
-                    className={`mb-2 flex items-end justify-between gap-2 border-b-2 pb-1.5 text-sm leading-tight font-semibold xl:min-h-11 ${etapa.value === "ganada" ? "border-exito text-exito" : etapa.value === "perdida" || etapa.value === "descartada" ? "border-muted-foreground/40 text-muted-foreground" : "border-primary/30"}`}
+                    className={`mb-2 flex items-end justify-between gap-1.5 border-b-2 pb-1.5 text-sm leading-tight font-semibold xl:min-h-11 xl:text-[13px] 2xl:text-sm ${etapa.value === "ganada" ? "border-exito text-exito" : etapa.value === "perdida" || etapa.value === "descartada" ? "border-muted-foreground/40 text-muted-foreground" : "border-primary/30"}`}
                   >
-                    <span className="min-w-0 break-words">{etapa.label}</span>
-                    <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-normal text-muted-foreground">
+                    <span className="min-w-0">{etapa.label}</span>
+                    <span className="shrink-0 rounded-full bg-muted px-1.5 py-0.5 text-xs font-normal text-muted-foreground tabular-nums">
                       {tarjetas.length}
                     </span>
                   </h2>
                   {tarjetas.length === 0 ? (
-                    <p className="hidden rounded-xl border border-dashed px-2 py-4 text-center text-xs text-muted-foreground lg:block">
+                    <p
+                      className={`hidden rounded-xl border border-dashed px-2 text-center text-xs text-muted-foreground lg:block ${grupo.length > 1 ? "py-2" : "py-4"}`}
+                    >
                       —
                     </p>
                   ) : (
@@ -174,7 +176,7 @@ function TarjetaOportunidad({
 }) {
   return (
     <Link href={`/oportunidades/${o.id}`} className="block" draggable={false}>
-      <Card className="gap-1 px-3 py-2.5 transition-colors hover:border-primary/40 hover:bg-accent/40">
+      <Card className="gap-1 px-3 py-2.5 transition-colors hover:border-primary/40 hover:bg-accent/40 xl:px-2.5 2xl:px-3">
         <p className="text-sm font-medium break-words">{o.nombre}</p>
         <p className="text-sm break-words text-muted-foreground">
           {o.cuentas.nombre}

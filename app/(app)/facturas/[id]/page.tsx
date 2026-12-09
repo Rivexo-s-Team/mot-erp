@@ -257,7 +257,7 @@ export default async function FacturaPage({
               <CardTitle>Datos de la factura</CardTitle>
             </CardHeader>
             <CardContent>
-              <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
+              <dl className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-4 gap-y-2 text-sm sm:grid-cols-[auto_1fr] sm:gap-x-6 [&>dd]:min-w-0 [&>dd]:break-words">
                 {[...timbre, ...datos].map(([nombre, valor]) => (
                   <div key={nombre} className="contents">
                     <dt className="text-muted-foreground">{nombre}</dt>
