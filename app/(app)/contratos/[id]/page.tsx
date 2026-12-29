@@ -12,6 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { textoFrecuencia } from "@/lib/agenda/campos";
 import { listarVisitas } from "@/lib/agenda/data";
 import { requirePermiso, tienePermiso } from "@/lib/auth/session";
+import { etiquetaCorte } from "@/lib/contratos/cortes";
 import {
   avisoDeCierre,
   estadoDeTarifa,
@@ -120,6 +121,7 @@ export default async function ContratoPage({
     ["Incluye filtros", c.incluye_filtros ? "Sí" : "No"],
     ["Incluye laboratorio", c.incluye_laboratorio ? "Sí" : "No"],
     ["Frecuencia de visitas", c.frecuencia_visitas ?? "—"],
+    ["Corte para facturar", etiquetaCorte(c.dia_corte)],
   ];
   if (origen) {
     datos.push([
@@ -200,6 +202,14 @@ export default async function ContratoPage({
                 </div>
               ))}
             </dl>
+            {c.condiciones_facturacion ? (
+              <div className="mt-4 text-sm">
+                <p className="font-medium">Condiciones de facturación</p>
+                <p className="whitespace-pre-line text-muted-foreground">
+                  {c.condiciones_facturacion}
+                </p>
+              </div>
+            ) : null}
             {c.notas ? (
               <p className="mt-4 text-sm whitespace-pre-line text-muted-foreground">
                 {c.notas}

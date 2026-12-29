@@ -61,6 +61,12 @@ export default async function CargosPage({
         description="Lo que nace de las órdenes de servicio y falta cobrar. La factura se emitirá desde aquí en la etapa de facturación."
       >
         <Link
+          href="/cargos/cortes"
+          className={buttonVariants({ variant: "outline", className: "h-9" })}
+        >
+          Cortes
+        </Link>
+        <Link
           href="/cargos/rentas"
           className={buttonVariants({ variant: "outline", className: "h-9" })}
         >

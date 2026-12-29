@@ -49,6 +49,13 @@ describe("contrato", () => {
     ).toBe(false);
   });
 
+  it("el día de corte va del 1 al 31 o queda vacío (D86)", () => {
+    expect(esquema.safeParse({ ...base, dia_corte: "15" }).success).toBe(true);
+    expect(esquema.safeParse({ ...base, dia_corte: "" }).success).toBe(true);
+    expect(esquema.safeParse({ ...base, dia_corte: "0" }).success).toBe(false);
+    expect(esquema.safeParse({ ...base, dia_corte: "32" }).success).toBe(false);
+  });
+
   it("el término no puede ser anterior al inicio", () => {
     const fechas = { fecha_inicio: "2024-04-01", fecha_termino: "2027-03-31" };
     expect(esquema.safeParse({ ...base, ...fechas }).success).toBe(true);

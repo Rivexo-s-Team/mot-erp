@@ -11,11 +11,25 @@ const NADA: Conteos = {
   oportunidadesAbiertas: null,
   seguimientosPorHacer: null,
   cargosPorFacturar: null,
+  cortesPorFacturar: null,
+  cortesDeHoy: null,
   facturasPorCobrar: null,
   facturasVencidas: null,
 };
 
 describe("tablero de inicio", () => {
+  it("los cortes por facturar avisan cuántos cortan hoy (D86)", () => {
+    const [sin] = pendientes({ ...NADA, cortesPorFacturar: 0, cortesDeHoy: 0 });
+    expect(sin).toMatchObject({ clave: "cortes", tono: "neutro" });
+    const [con] = pendientes({ ...NADA, cortesPorFacturar: 3, cortesDeHoy: 1 });
+    expect(con).toMatchObject({
+      valor: 3,
+      detalle: "1 corta hoy",
+      href: "/cargos/cortes",
+      tono: "aviso",
+    });
+  });
+
   it("no muestra lo que el rol no puede ver", () => {
     expect(pendientes(NADA)).toEqual([]);
     const lab = pendientes({

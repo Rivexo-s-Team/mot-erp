@@ -1,7 +1,7 @@
 -- Contratos y tarifas: todos los internos ven el contrato; los precios, solo
 -- quien tiene precios.ver; editan Dirección y Administración.
 begin;
-select plan(27);
+select plan(32);
 
 create schema pruebas;
 grant usage on schema pruebas to authenticated;
@@ -187,7 +187,22 @@ select is(
   0::numeric, 'técnico tampoco ve el total mensual'
 );
 
+-- Cortes de facturación (D86).
+select is(public.corte_aviso_dias(), null, 'técnico no conoce el plazo del aviso de corte');
+select pruebas.entrar('administracion');
+select is(public.corte_aviso_dias(), 5, 'administración conoce el plazo del aviso de corte');
+select lives_ok(
+  $$update public.contratos set dia_corte = 15, condiciones_facturacion = 'Factura con orden de compra'
+    where id = pruebas.id('contrato_a')$$,
+  'administración pone el día de corte y las condiciones de facturación'
+);
+select throws_ok(
+  $$update public.contratos set dia_corte = 32 where id = pruebas.id('contrato_a')$$,
+  '23514', null, 'el día de corte va del 1 al 31'
+);
+
 select pruebas.entrar('cliente');
+select is(public.corte_aviso_dias(), null, 'cliente no conoce el plazo del aviso de corte');
 select is((select count(*)::int from public.contratos), 0, 'cliente no ve contratos');
 
 select * from finish();

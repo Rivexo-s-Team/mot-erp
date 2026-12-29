@@ -5,7 +5,7 @@ import { etiqueta, TIPOS_CONTRATO, type PartidaCotizada } from "./campos";
 /** Lecturas de contratos. RLS decide qué ve cada rol (los precios, solo con precios.ver). */
 
 const COLUMNAS =
-  "id, cuenta_id, planta_id, razon_social_id, tipo, estado, referencia, contrato_origen_id, oportunidad_id, cotizacion_id, fecha_inicio, fecha_termino, moneda, incluye_filtros, incluye_laboratorio, frecuencia_visitas, notas, updated_at, cuentas!inner (nombre, deleted_at), plantas (nombre), razones_sociales (razon_social, rfc)";
+  "id, cuenta_id, planta_id, razon_social_id, tipo, estado, referencia, contrato_origen_id, oportunidad_id, cotizacion_id, fecha_inicio, fecha_termino, moneda, incluye_filtros, incluye_laboratorio, frecuencia_visitas, dia_corte, condiciones_facturacion, notas, updated_at, cuentas!inner (nombre, deleted_at), plantas (nombre), razones_sociales (razon_social, rfc)";
 
 export async function listarContratos(filtro: {
   estado?: string;

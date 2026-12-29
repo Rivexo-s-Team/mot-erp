@@ -15,6 +15,9 @@ export type Conteos = {
   /** Oportunidades cuyo siguiente paso ya toca. */
   seguimientosPorHacer: number | null;
   cargosPorFacturar: number | null;
+  /** Contratos cuyo corte ya llegó y tienen algo por cobrar (D86). */
+  cortesPorFacturar: number | null;
+  cortesDeHoy: number | null;
   facturasPorCobrar: number | null;
   facturasVencidas: number | null;
 };
@@ -100,6 +103,18 @@ export function pendientes(c: Conteos): Pendiente[] {
       detalle: "Oportunidades cuyo siguiente paso ya toca",
       href: "/oportunidades",
       tono: c.seguimientosPorHacer > 0 ? "aviso" : "neutro",
+    });
+  if (c.cortesPorFacturar !== null && c.cortesDeHoy !== null)
+    lista.push({
+      clave: "cortes",
+      titulo: "Cortes por facturar",
+      valor: c.cortesPorFacturar,
+      detalle:
+        c.cortesDeHoy > 0
+          ? `${c.cortesDeHoy} ${plural(c.cortesDeHoy, "corta hoy", "cortan hoy")}`
+          : "Contratos con algo por cobrar",
+      href: "/cargos/cortes",
+      tono: c.cortesPorFacturar > 0 ? "aviso" : "neutro",
     });
   if (c.cargosPorFacturar !== null)
     lista.push({
