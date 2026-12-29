@@ -342,6 +342,10 @@ Ninguna bloquea el arranque. Cada una se resuelve antes de la etapa indicada.
 | P30 | ~~Cargas masivas~~ **Resuelta el 9 dic 2026** (ver D84): solo se cargaron en bloque los prospectos; laboratorio y facturas se capturan a mano. | Alejandro | — |
 | P31 | **Calificación de prospectos (formato F29 del consultor)** (reunión del 27 nov). Consumo de aceite, capacidad de pago, cercanía y margen para priorizar a quién visitar. ¿Se captura en la cuenta o en la oportunidad, y con qué escala? Depende de P24. | | |
 | P32 | **Líneas de negocio.** MOT definió tres para costear: renta, limpieza por evento y venta. La venta de maquinaria queda en pausa; el proyecto de combustible alterno se trata como limpieza por litro. ¿El costo debe llevar la línea de negocio, o basta con el tipo de contrato del cliente? | | |
+| P33 | **Pruebas iniciales pagadas** (capacitación comercial, dic 2026). Antes de la venta se ofrece una prueba pagada en una máquina chica (ej. 100 L), con precio que evite pérdidas. ¿Es una cotización distinta de la del servicio (otro tipo o partida), en la misma oportunidad o en otra, y cómo se factura sin contrato formal? | Juan Pablo, Fernando | — |
+| P34 | **Reglas de aplicación de los Robox.** Qué Robox y qué filtro (con DST para emulsionados o sin él) aplica a cada tipo de aceite y aplicación. Depende de la tabla de René y del catálogo de aceites que enviarán Fernando y Evelyn. ¿Solo se consulta o el sistema debe avisar al cotizar o asignar? | Fernando, Evelyn | — |
+| P35 | **Documentos del contrato.** MOT quiere adjuntar el contrato firmado en PDF y llevar convenios modificatorios y anexos con trazabilidad. ¿Qué tipos de documento hay y quién puede subirlos? Los contratos firmados de los clientes actuales los enviará Fernando. | Fernando | — |
+| P36 | **Folio de cotizaciones.** El sistema lleva su propio consecutivo anual (CMOT 2026-002); fuera del sistema MOT va en el 072. ¿Se continúa desde ese número? | Juan Pablo | — |
 
 ---
 
@@ -433,6 +437,7 @@ Ninguna bloquea el arranque. Cada una se resuelve antes de la etapa indicada.
 | D82 | **Tarifas con fechas.** Cada renta mensual de un contrato puede decir desde qué día y hasta qué día aplica (`contrato_tarifas.vigente_desde` y `vigente_hasta`; vacías = todo el contrato, como antes). Una renta cuenta para un mes si su vigencia lo toca, así que la que se agrega a medio contrato no se cobra de meses anteriores, y la que deja de cobrarse se cierra con su último día en lugar de eliminarse, para no perder el mes que ya se debía. El mes incompleto se sigue cobrando completo y el cargo lo avisa (D51). En el tablero, la renta mensual vigente es la de las tarifas que aplican hoy. Las fechas son solo de las rentas mensuales; las tarifas por litro y los pagos únicos no las llevan. | Pendiente de la revisión de código del 26 nov 2026 (§8 bis). Si el mes incompleto debe prorratearse sigue siendo decisión de MOT. |
 | D83 | **Comparación con una auditoría externa (dic 2026).** Un freelancer auditó otro sistema de Rivexo hecho igual que este; se revisó si MOT tenía lo mismo. No había páginas públicas, fugas ni forma de tomar la cuenta de Dirección. Se corrigió lo que sí aplicaba y era de código: confirmación antes de quitar una foto, un adjunto, un concepto de factura, una aplicación de pago, un pago y un acceso al portal (`components/boton-confirmar.tsx`); un texto en inglés; y el permiso de ejecución que conservaban las funciones de disparador y las vistas de saldos para quien llega sin sesión (no devolvían nada, pero sobraba). La prueba `057_sin_sesion` vigila que nada del esquema público quede abierto sin sesión. Se escribieron la guía de uso por rol (`docs/GUIA_USUARIOS.md`) y la de incidentes (`docs/GUIA_INCIDENTES.md`). | Queda fuera del código y es de configuración de las cuentas: repositorio privado, protección de `main`, ambiente de prueba, monitoreo, respaldos y verificación en dos pasos. |
 | D84 | **Primera versión (BF1) y cargas.** El 9 de diciembre de 2026 se cierra la primera versión del sistema, "versión final preliminar" o BF1: Etapas 0 a 5, portal de clientes, tablero de dirección y costeo simple, probada completa en local (D83 y pruebas del 8 dic). Se entrega a MOT con una guía y un video por rol para que cada área la pruebe con su usuario; los cambios salen de esa revisión. Criterio de Rivexo para esta versión: dejar el sistema abierto (avisa, no impide; nada se programa ni se cobra solo) porque los procesos de MOT todavía se están definiendo; los candados y automatismos se agregan cuando un flujo ya esté maduro. Cargas: la única carga en bloque fue la de 40 prospectos del listado del 7 dic 2026 (cuenta, contacto y oportunidad en primer contacto). El histórico de laboratorio y de facturas lo captura MOT a mano en el sistema; los formatos de Excel que se entregaron no se usan y no se construye importador. | Alejandro, 9 dic 2026 |
+| D85 | **Contactos: extensión y correo obligatorio.** El contacto lleva la extensión de su teléfono de oficina (`contactos.telefono_extension`, texto corto; se muestra como "442 123 4567 ext. 214" con `telefonoOficina` en `lib/clientes/campos.ts`, también en el PDF de la cotización). El correo es obligatorio al dar de alta o editar un contacto, porque sin él no se le envían cotizaciones ni informes ni se le da acceso al portal. Se exige en el formulario (navegador y servidor), no en la base: hay contactos anteriores sin correo y se completan al editarlos. | MOT, capacitación comercial de diciembre de 2026 |
 
 ---
 
@@ -519,3 +524,17 @@ Con Dirección (Fernando) y Manuel Niembro, consejero y consultor de MOT, que ah
 - MOT hará pruebas a fondo; la base se limpiará antes del arranque oficial (requiere el visto bueno de Alejandro).
 
 **Fuera del sistema por ahora:** firma digital de contratos (se comentó, sin acuerdo), certificaciones del laboratorio (lo investiga MOT) y el video tutorial (lo graba Alejandro).
+
+
+---
+
+## 11. Capacitación comercial (diciembre de 2026)
+
+Sesión con Dirección, Comercial y los consultores, usando el sistema como guía. Lo que salió:
+
+- **Hecho:** extensión del teléfono y correo obligatorio en contactos (D85).
+- **Uso acordado:** el tablero de oportunidades guía los seguimientos de lunes y viernes; Evelyn carga a mano al menos 5 aceites y Daniel actualiza inventario y flota.
+- **Espera información de MOT:** catálogo de aceites y parámetros de laboratorio (Excel de Fernando y Evelyn), reglas de aplicación de los Robox (P34), contratos firmados de los clientes actuales (P35) y texto de términos y condiciones (lo revisa Juan Pablo).
+- **Por definir antes de construir:** pruebas iniciales pagadas (P33), documentos del contrato (P35) y folio de cotizaciones (P36).
+- **Timbrado:** MOT quiere timbrar desde el sistema (P8). Se hará cuando se contrate el paquete de timbres; mientras, la factura se registra a mano.
+- **Ya existía:** el comprobante del precio del aceite que reporta el cliente (archivo del precio de referencia en la cotización).

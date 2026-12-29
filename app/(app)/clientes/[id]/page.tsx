@@ -14,7 +14,11 @@ import {
   type CondicionesCredito,
 } from "@/lib/facturacion/data";
 import { requirePermiso, tienePermiso } from "@/lib/auth/session";
-import { direccionPlanta, etiquetaArea } from "@/lib/clientes/campos";
+import {
+  direccionPlanta,
+  etiquetaArea,
+  telefonoOficina,
+} from "@/lib/clientes/campos";
 import { contarEquiposPorPlanta, obtenerCuenta } from "@/lib/clientes/data";
 import { textoVigencia } from "@/lib/contratos/campos";
 import { listarContratos, nombreContrato } from "@/lib/contratos/data";
@@ -201,7 +205,7 @@ export default async function CuentaPage({
                     .join(" · ")}
                 </p>
                 <p className="text-sm break-words">
-                  {[c.telefono_celular, c.telefono_oficina, c.correo]
+                  {[c.telefono_celular, telefonoOficina(c), c.correo]
                     .filter(Boolean)
                     .join(" · ") || "Sin teléfono ni correo"}
                 </p>

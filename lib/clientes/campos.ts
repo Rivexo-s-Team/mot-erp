@@ -163,7 +163,23 @@ export function camposContacto(plantas: Opcion[]): Campo[] {
       opcional: true,
       max: 30,
     },
-    { name: "correo", label: "Correo", tipo: "correo", opcional: true },
+    {
+      name: "telefono_extension",
+      label: "Extensión",
+      tipo: "texto",
+      opcional: true,
+      max: 20,
+      ayuda: "Extensión del teléfono de oficina. Ejemplo: 214.",
+    },
+    {
+      // Obligatorio (D85): sin correo no se le pueden mandar cotizaciones ni
+      // informes, ni darle acceso al portal.
+      name: "correo",
+      label: "Correo",
+      tipo: "correo",
+      ayuda:
+        "Se usa para enviarle cotizaciones e informes y para darle acceso al portal.",
+    },
     { name: "recibe_facturas", label: "Recibe las facturas", tipo: "casilla" },
     {
       name: "recibe_informes",
@@ -172,6 +188,15 @@ export function camposContacto(plantas: Opcion[]): Campo[] {
     },
     { name: "notas", label: "Notas", tipo: "textoLargo", opcional: true },
   ];
+}
+
+/** Teléfono de oficina con su extensión, como se muestra: "442 123 4567 ext. 214". */
+export function telefonoOficina(c: {
+  telefono_oficina: string | null;
+  telefono_extension?: string | null;
+}): string | null {
+  const ext = c.telefono_extension ? `ext. ${c.telefono_extension}` : null;
+  return [c.telefono_oficina, ext].filter(Boolean).join(" ") || null;
 }
 
 /** Dirección de una planta en una línea, con lo que haya. */

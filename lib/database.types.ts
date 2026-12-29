@@ -588,6 +588,7 @@ export type Database = {
           recibe_facturas: boolean;
           recibe_informes: boolean;
           telefono_celular: string | null;
+          telefono_extension: string | null;
           telefono_oficina: string | null;
           updated_at: string;
         };
@@ -607,6 +608,7 @@ export type Database = {
           recibe_facturas?: boolean;
           recibe_informes?: boolean;
           telefono_celular?: string | null;
+          telefono_extension?: string | null;
           telefono_oficina?: string | null;
           updated_at?: string;
         };
@@ -625,6 +627,7 @@ export type Database = {
           recibe_facturas?: boolean;
           recibe_informes?: boolean;
           telefono_celular?: string | null;
+          telefono_extension?: string | null;
           telefono_oficina?: string | null;
           updated_at?: string;
         };

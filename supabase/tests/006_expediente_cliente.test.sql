@@ -1,6 +1,6 @@
 -- Expediente del cliente: razones sociales y contactos.
 begin;
-select plan(24);
+select plan(26);
 
 create schema pruebas;
 grant usage on schema pruebas to authenticated;
@@ -159,6 +159,14 @@ select is(
     where tabla = 'razones_sociales' and operacion = 'UPDATE'),
   (select id from pruebas.u where rol = 'comercial'),
   'la bitácora registra quién cambió la razón social'
+);
+
+-- Extensión del teléfono de oficina (D85).
+reset role;
+select has_column('public', 'contactos', 'telefono_extension', 'el contacto guarda la extensión de su teléfono de oficina');
+select throws_ok(
+  $$update public.contactos set telefono_extension = '   ' where nombre = 'Compras Uno'$$,
+  '23514', null, 'la extensión no se guarda en blanco'
 );
 
 select * from finish();

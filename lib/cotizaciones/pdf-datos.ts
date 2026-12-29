@@ -1,4 +1,5 @@
 import { formatDia, formatFecha, formatImporte } from "@/lib/format";
+import { telefonoOficina } from "@/lib/clientes/campos";
 import { describirCantidad } from "./campos";
 
 /**
@@ -32,6 +33,7 @@ export type EntradaPdf = {
       nombre: string;
       telefono_celular: string | null;
       telefono_oficina: string | null;
+      telefono_extension: string | null;
       correo: string | null;
     } | null;
     lineas: {
@@ -139,7 +141,10 @@ export function datosParaPdf({
       { etiqueta: "Atención", valor: guion(contacto?.nombre) },
       {
         etiqueta: "Teléfono",
-        valor: guion(contacto?.telefono_celular ?? contacto?.telefono_oficina),
+        valor: guion(
+          contacto?.telefono_celular ??
+            (contacto ? telefonoOficina(contacto) : null),
+        ),
       },
       { etiqueta: "Email", valor: guion(contacto?.correo) },
     ],

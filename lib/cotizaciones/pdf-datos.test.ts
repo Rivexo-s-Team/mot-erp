@@ -27,6 +27,7 @@ const entrada: EntradaPdf = {
       nombre: "Juan Pérez",
       telefono_celular: null,
       telefono_oficina: "461 123 4567",
+      telefono_extension: "214",
       correo: "juan@cliente.test",
     },
     lineas: [
@@ -75,7 +76,7 @@ describe("datosParaPdf", () => {
   it("dirige la cotización al contacto elegido", () => {
     expect(valor(d.cliente, "Empresa")).toBe("CONTICON");
     expect(valor(d.cliente, "Atención")).toBe("Juan Pérez");
-    expect(valor(d.cliente, "Teléfono")).toBe("461 123 4567");
+    expect(valor(d.cliente, "Teléfono")).toBe("461 123 4567 ext. 214");
     expect(valor(d.cliente, "Email")).toBe("juan@cliente.test");
   });
 

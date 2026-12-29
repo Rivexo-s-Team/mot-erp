@@ -57,7 +57,7 @@ export async function obtenerCuenta(id: string) {
     supabase
       .from("contactos")
       .select(
-        "id, nombre, area, puesto, planta_id, telefono_celular, telefono_oficina, correo, recibe_facturas, recibe_informes, notas",
+        "id, nombre, area, puesto, planta_id, telefono_celular, telefono_oficina, telefono_extension, correo, recibe_facturas, recibe_informes, notas",
       )
       .eq("cuenta_id", id)
       .is("deleted_at", null)

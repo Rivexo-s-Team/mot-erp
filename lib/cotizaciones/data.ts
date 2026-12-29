@@ -74,7 +74,7 @@ export async function obtenerCotizacion(
     supabase
       .from("cotizaciones")
       .select(
-        "id, folio, version, estado, moneda, tipo_cambio, vigencia, valor_total_contrato, litros_estimados, condiciones, terminos, notas, created_at, contacto_id, numero_requisicion, condiciones_pago, contactos (nombre, telefono_celular, telefono_oficina, correo)",
+        "id, folio, version, estado, moneda, tipo_cambio, vigencia, valor_total_contrato, litros_estimados, condiciones, terminos, notas, created_at, contacto_id, numero_requisicion, condiciones_pago, contactos (nombre, telefono_celular, telefono_oficina, telefono_extension, correo)",
       )
       .eq("id", cotizacionId)
       .eq("oportunidad_id", oportunidadId)
