@@ -1349,6 +1349,7 @@ export type Database = {
           created_by: string | null;
           deleted_at: string | null;
           distancia_reservorio_m: number | null;
+          filtro_parte_id: string | null;
           frecuencia_cambio_aceite: string | null;
           id: string;
           identificador: string;
@@ -1376,6 +1377,7 @@ export type Database = {
           created_by?: string | null;
           deleted_at?: string | null;
           distancia_reservorio_m?: number | null;
+          filtro_parte_id?: string | null;
           frecuencia_cambio_aceite?: string | null;
           id?: string;
           identificador: string;
@@ -1402,6 +1404,7 @@ export type Database = {
           created_by?: string | null;
           deleted_at?: string | null;
           distancia_reservorio_m?: number | null;
+          filtro_parte_id?: string | null;
           frecuencia_cambio_aceite?: string | null;
           id?: string;
           identificador?: string;
@@ -1424,6 +1427,20 @@ export type Database = {
             columns: ["aceite_id"];
             isOneToOne: false;
             referencedRelation: "aceites";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "equipos_cliente_filtro_parte_id_fkey";
+            columns: ["filtro_parte_id"];
+            isOneToOne: false;
+            referencedRelation: "inventario_existencias";
+            referencedColumns: ["parte_id"];
+          },
+          {
+            foreignKeyName: "equipos_cliente_filtro_parte_id_fkey";
+            columns: ["filtro_parte_id"];
+            isOneToOne: false;
+            referencedRelation: "partes";
             referencedColumns: ["id"];
           },
           {

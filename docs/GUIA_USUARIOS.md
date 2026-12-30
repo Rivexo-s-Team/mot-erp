@@ -52,7 +52,7 @@ Ve y puede hacer todo. Además de lo de los demás roles, es la única que:
 Lleva al prospecto hasta que se gana la venta.
 
 1. **Clientes** → "Nueva cuenta". En su ficha, "Agregar planta" y "Agregar contacto" (el correo del contacto es obligatorio; el teléfono de oficina puede llevar extensión). La cuenta aparece como Prospecto hasta que tenga un contrato vigente.
-2. En la planta, "Agregar equipo": identificador, aceite, volumen del reservorio y datos de instalación.
+2. En la planta, "Agregar equipo": identificador, aceite, filtro que le corresponde (de los filtros del inventario; para aceite emulsionado, el filtro con DST), volumen del reservorio y datos de instalación.
 3. **Oportunidades** → "Nueva oportunidad". Llena siempre el **siguiente paso con fecha**: cuando esa fecha llega, aparece en tu Inicio.
 4. Mueve la tarjeta de etapa arrastrándola (en celular, desde la ficha). Para Perdida o Descartada se pide el motivo.
 5. En la oportunidad, "Nueva cotización" → "Agregar partida" → "Marcar como enviada" → "Ver PDF". Si el cliente pide cambios, "Crear versión nueva a partir de esta"; una cotización enviada ya no se edita.
