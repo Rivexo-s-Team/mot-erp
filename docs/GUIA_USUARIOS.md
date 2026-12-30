@@ -66,7 +66,7 @@ Consultas, sin editar: contratos, órdenes, laboratorio, facturas y cobranza de 
 Lleva contratos, facturación, cobranza y costos.
 
 - **Razón social y crédito:** **Clientes** → la cuenta → "Agregar razón social" → debajo, "Capturar" las condiciones de crédito.
-- **Contratos:** **Contratos** → el contrato → "Editar", "Agregar tarifa", "Agregar orden de compra". Una renta que se agrega a medio contrato lleva "Aplica desde"; una que deja de cobrarse se cierra con "Aplica hasta", no se elimina.
+- **Contratos:** **Contratos** → el contrato → "Editar", "Agregar tarifa", "Agregar orden de compra". En "Documentos firmados", "Agregar documento" (contrato, convenio modificatorio o anexo) y después "Subir PDF": el PDF no se puede reemplazar; una versión nueva se registra como otro documento. Una renta que se agrega a medio contrato lleva "Aplica desde"; una que deja de cobrarse se cierra con "Aplica hasta", no se elimina.
 - **Corte del mes** (a mes vencido):
   0. **Inicio** → "Cortes por facturar" (o Cargos por facturar → "Cortes"): los contratos cuyo corte ya llegó, con lo que toca cobrar a cada uno y sus condiciones. El día de corte y las condiciones se capturan al editar el contrato.
   1. **Cargos por facturar** → "Rentas del mes" → el botón "Generar … cargos de renta".

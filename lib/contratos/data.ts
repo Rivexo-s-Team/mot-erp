@@ -237,3 +237,32 @@ export async function pagosUnicosDeContrato(contratoId: string) {
   if (error) throw new Error("No se pudieron cargar los pagos únicos.");
   return data;
 }
+
+/**
+ * Documentos firmados de un contrato (D87), con el nombre de quien subió cada
+ * PDF. RLS exige ver precios: sin ese permiso la lista llega vacía.
+ */
+export async function documentosDeContrato(contratoId: string) {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("contrato_documentos")
+    .select(
+      "id, tipo, titulo, fecha_documento, notas, archivo_ruta, archivo_nombre, archivo_subido_at, archivo_subido_por, created_at",
+    )
+    .eq("contrato_id", contratoId)
+    .is("deleted_at", null);
+  if (error) throw new Error("No se pudieron cargar los documentos.");
+  const ids = [
+    ...new Set(data.map((d) => d.archivo_subido_por).filter((v) => v !== null)),
+  ];
+  const { data: perfiles } = ids.length
+    ? await supabase.from("perfiles").select("id, nombre").in("id", ids)
+    : { data: [] };
+  const nombres = new Map((perfiles ?? []).map((p) => [p.id, p.nombre]));
+  return data.map((d) => ({
+    ...d,
+    subido_por: d.archivo_subido_por
+      ? (nombres.get(d.archivo_subido_por) ?? null)
+      : null,
+  }));
+}

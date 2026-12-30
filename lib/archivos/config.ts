@@ -71,6 +71,7 @@ export const BUCKETS = {
   adjunto: "adjuntos-oportunidades",
   comprobante: "comprobantes-precio",
   evidencia: "evidencias",
+  contrato: "contratos",
 } as const;
 
 /** Las fotos de una orden de servicio solo pueden ser imágenes. */

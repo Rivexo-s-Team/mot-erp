@@ -648,6 +648,73 @@ export type Database = {
           },
         ];
       };
+      contrato_documentos: {
+        Row: {
+          archivo_nombre: string | null;
+          archivo_ruta: string | null;
+          archivo_subido_at: string | null;
+          archivo_subido_por: string | null;
+          contrato_id: string;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          fecha_documento: string | null;
+          id: string;
+          notas: string | null;
+          tipo: string;
+          titulo: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          archivo_nombre?: string | null;
+          archivo_ruta?: string | null;
+          archivo_subido_at?: string | null;
+          archivo_subido_por?: string | null;
+          contrato_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          fecha_documento?: string | null;
+          id?: string;
+          notas?: string | null;
+          tipo: string;
+          titulo: string;
+          updated_at?: string;
+        };
+        Update: {
+          archivo_nombre?: string | null;
+          archivo_ruta?: string | null;
+          archivo_subido_at?: string | null;
+          archivo_subido_por?: string | null;
+          contrato_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          fecha_documento?: string | null;
+          id?: string;
+          notas?: string | null;
+          tipo?: string;
+          titulo?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "contrato_documentos_contrato_id_fkey";
+            columns: ["contrato_id"];
+            isOneToOne: false;
+            referencedRelation: "contrato_totales";
+            referencedColumns: ["contrato_id"];
+          },
+          {
+            foreignKeyName: "contrato_documentos_contrato_id_fkey";
+            columns: ["contrato_id"];
+            isOneToOne: false;
+            referencedRelation: "contratos";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       contrato_tarifas: {
         Row: {
           concepto: string;

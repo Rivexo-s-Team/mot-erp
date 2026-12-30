@@ -3,7 +3,9 @@ import { saldosDeOrdenes } from "@/lib/facturacion/data";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
+import { BotonConfirmar } from "@/components/boton-confirmar";
 import { EstadoContratoBadge } from "@/components/contrato-estado-badge";
+import { FileUploader } from "@/components/forms/file-uploader";
 import { PageHeader } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -11,20 +13,24 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { textoFrecuencia } from "@/lib/agenda/campos";
 import { listarVisitas } from "@/lib/agenda/data";
+import { ARCHIVOS_PDF } from "@/lib/archivos/config";
 import { requirePermiso, tienePermiso } from "@/lib/auth/session";
 import { etiquetaCorte } from "@/lib/contratos/cortes";
 import {
   avisoDeCierre,
   estadoDeTarifa,
   etiqueta,
+  ordenarDocumentos,
   ordenVencida,
   pendientesDeCierre,
   textoVigencia,
   TIPOS_CONTRATO,
+  TIPOS_DOCUMENTO_CONTRATO,
   UNIDADES_TARIFA,
 } from "@/lib/contratos/campos";
 import {
   ampliacionesDe,
+  documentosDeContrato,
   nombreContrato,
   obtenerContrato,
   ordenesDeContrato,
@@ -33,6 +39,11 @@ import {
   pagosUnicosDeContrato,
 } from "@/lib/contratos/data";
 import { generarCargoUnico } from "../actions";
+import {
+  prepararPdfDocumento,
+  quitarDocumento,
+  registrarPdfDocumento,
+} from "../documentos-actions";
 import { roboxDeContrato } from "@/lib/flota/data";
 import {
   formatDia,
@@ -57,18 +68,29 @@ export default async function ContratoPage({
   const edita = tienePermiso(sesion, "contratos.editar");
   // Las tarifas son precios: solo para quien puede verlos.
   const vePrecios = tienePermiso(sesion, "precios.ver");
-  const [origen, ampliaciones, tarifas, totales, ordenes, robox, visitas] =
-    await Promise.all([
-      c.contrato_origen_id ? obtenerContrato(c.contrato_origen_id) : null,
-      ampliacionesDe(c.id),
-      vePrecios ? tarifasDeContrato(c.id) : [],
-      vePrecios ? totalesDeContratos([c.id]) : new Map(),
-      vePrecios ? ordenesDeContrato(c.id) : [],
-      tienePermiso(sesion, "flota.ver") ? roboxDeContrato(c.id) : [],
-      tienePermiso(sesion, "ordenes.ver")
-        ? listarVisitas({ contratoId: c.id })
-        : [],
-    ]);
+  const [
+    origen,
+    ampliaciones,
+    tarifas,
+    totales,
+    ordenes,
+    robox,
+    visitas,
+    documentosSinOrden,
+  ] = await Promise.all([
+    c.contrato_origen_id ? obtenerContrato(c.contrato_origen_id) : null,
+    ampliacionesDe(c.id),
+    vePrecios ? tarifasDeContrato(c.id) : [],
+    vePrecios ? totalesDeContratos([c.id]) : new Map(),
+    vePrecios ? ordenesDeContrato(c.id) : [],
+    tienePermiso(sesion, "flota.ver") ? roboxDeContrato(c.id) : [],
+    tienePermiso(sesion, "ordenes.ver")
+      ? listarVisitas({ contratoId: c.id })
+      : [],
+    // Un contrato firmado trae precios: solo para quien puede verlos.
+    vePrecios ? documentosDeContrato(c.id) : [],
+  ]);
+  const documentos = ordenarDocumentos(documentosSinOrden);
   // Pagos únicos (anticipo, instalación) que faltan de cobrar: para quien captura cargos.
   const generaCargos =
     vePrecios &&
@@ -581,6 +603,130 @@ export default async function ContratoPage({
                       </li>
                     );
                   })}
+                </ul>
+              )}
+            </section>
+          ) : null}
+
+          {vePrecios ? (
+            <section id="documentos" className="scroll-mt-4">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-lg font-semibold tracking-tight">
+                  Documentos firmados
+                  <span className="ml-2 text-sm font-normal text-muted-foreground">
+                    {documentos.length}
+                  </span>
+                </h2>
+                {edita ? (
+                  <Link
+                    href={`/contratos/${c.id}/documentos/nuevo`}
+                    className={buttonVariants({
+                      variant: "outline",
+                      className: "h-9",
+                    })}
+                  >
+                    Agregar documento
+                  </Link>
+                ) : null}
+              </div>
+              {documentos.length === 0 ? (
+                <Card className="px-4 py-6 text-center text-sm text-muted-foreground">
+                  Aún no hay documentos. Aquí van el contrato firmado, sus
+                  convenios modificatorios y sus anexos, en PDF.
+                </Card>
+              ) : (
+                <ul className="space-y-2">
+                  {documentos.map((d) => (
+                    <li key={d.id}>
+                      <Card className="gap-2 px-4 py-3">
+                        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
+                          <div className="min-w-0">
+                            <p className="font-medium break-words">
+                              {d.titulo}
+                            </p>
+                            <p className="text-sm text-muted-foreground">
+                              {d.fecha_documento
+                                ? `Firmado el ${formatDia(d.fecha_documento)}`
+                                : "Sin fecha de firma"}
+                            </p>
+                          </div>
+                          <Badge variant="outline">
+                            {etiqueta(TIPOS_DOCUMENTO_CONTRATO, d.tipo)}
+                          </Badge>
+                        </div>
+                        {d.notas ? (
+                          <p className="text-sm whitespace-pre-line">
+                            {d.notas}
+                          </p>
+                        ) : null}
+                        {d.archivo_ruta ? (
+                          <p className="text-sm">
+                            <a
+                              href={`/archivos/contrato/${d.id}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className={`font-medium break-words ${enlace}`}
+                            >
+                              {d.archivo_nombre}
+                            </a>
+                            <span className="text-muted-foreground">
+                              {" "}
+                              · subido el{" "}
+                              {d.archivo_subido_at
+                                ? formatFecha(d.archivo_subido_at)
+                                : "—"}
+                              {d.subido_por ? ` por ${d.subido_por}` : ""}
+                            </span>
+                          </p>
+                        ) : edita ? (
+                          <FileUploader
+                            texto="Subir PDF"
+                            acepta="application/pdf"
+                            ayuda="Solo PDF, hasta 10 MB. No se puede reemplazar después."
+                            aceptados={ARCHIVOS_PDF}
+                            preparar={prepararPdfDocumento.bind(
+                              null,
+                              c.id,
+                              d.id,
+                            )}
+                            registrar={registrarPdfDocumento.bind(
+                              null,
+                              c.id,
+                              d.id,
+                            )}
+                          />
+                        ) : (
+                          <p className="text-sm text-muted-foreground">
+                            Aún sin PDF.
+                          </p>
+                        )}
+                        {edita ? (
+                          <div className="flex flex-wrap items-center gap-2">
+                            <Link
+                              href={`/contratos/${c.id}/documentos/${d.id}`}
+                              className={buttonVariants({
+                                variant: "ghost",
+                                size: "sm",
+                              })}
+                            >
+                              Editar datos
+                            </Link>
+                            <form
+                              action={quitarDocumento.bind(null, c.id, d.id)}
+                            >
+                              <BotonConfirmar
+                                variant="ghost"
+                                size="sm"
+                                confirmar="¿Quitar este documento del contrato? El PDF se conserva y el cambio queda en la bitácora."
+                              >
+                                Quitar
+                              </BotonConfirmar>
+                            </form>
+                          </div>
+                        ) : null}
+                      </Card>
+                    </li>
+                  ))}
                 </ul>
               )}
             </section>
