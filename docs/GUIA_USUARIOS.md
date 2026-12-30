@@ -56,7 +56,7 @@ Lleva al prospecto hasta que se gana la venta.
 3. **Oportunidades** → "Nueva oportunidad". Llena siempre el **siguiente paso con fecha**: cuando esa fecha llega, aparece en tu Inicio.
 4. Mueve la tarjeta de etapa arrastrándola (en celular, desde la ficha). Para Perdida o Descartada se pide el motivo.
 5. En la oportunidad, "Nueva cotización" → "Agregar partida" → "Marcar como enviada" → "Ver PDF". Si el cliente pide cambios, "Crear versión nueva a partir de esta"; una cotización enviada ya no se edita.
-6. Los **términos y condiciones** llegan ya escritos desde Catálogos; ajústalos a cada propuesta.
+6. Los **términos y condiciones** llegan ya escritos con la primera plantilla de Catálogos. En "Editar datos", el selector "Usar una plantilla…" cambia el texto por otra plantilla; después ajústalo a cada propuesta.
 7. Cuando el cliente acepta: "Marcar como aceptada" y etapa Ganada. El contrato lo crea Dirección.
 
 Consultas, sin editar: contratos, órdenes, laboratorio, facturas y cobranza de tus clientes, y el tablero de Dirección sin la parte de costos.

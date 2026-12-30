@@ -549,7 +549,7 @@ export const CATALOGOS: Catalogo[] = [
     titulo: "Términos y condiciones",
     singular: "texto de términos y condiciones",
     descripcion:
-      "Textos estándar para las cotizaciones. El primero activo (por orden) se propone en cada cotización nueva.",
+      "Plantillas para las cotizaciones. La primera activa (por orden) se propone en cada cotización nueva; las demás se eligen al editarla.",
     permisoVer: "oportunidades.ver",
     permisoEditar: "oportunidades.editar",
     ordenarPor: ["orden", "nombre"],

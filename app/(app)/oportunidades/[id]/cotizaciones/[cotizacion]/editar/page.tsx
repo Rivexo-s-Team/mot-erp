@@ -3,7 +3,10 @@ import { redirect } from "next/navigation";
 import { PageHeader } from "@/components/layout/page-header";
 import { Card, CardContent } from "@/components/ui/card";
 import { camposCotizacion } from "@/lib/cotizaciones/campos";
-import { contactosDeCuenta } from "@/lib/cotizaciones/data";
+import {
+  contactosDeCuenta,
+  plantillasDeTerminos,
+} from "@/lib/cotizaciones/data";
 import { valoresIniciales } from "@/lib/forms/campos";
 import { cargarCotizacion } from "../contexto";
 import { CotizacionForm } from "../cotizacion-form";
@@ -20,9 +23,11 @@ export default async function EditarCotizacionPage({
   );
   if (!editable) redirect(`/oportunidades/${id}/cotizaciones/${cotizacionId}`);
 
-  const campos = camposCotizacion(
-    await contactosDeCuenta(oportunidad.cuenta_id),
-  );
+  const [contactos, plantillas] = await Promise.all([
+    contactosDeCuenta(oportunidad.cuenta_id),
+    plantillasDeTerminos(),
+  ]);
+  const campos = camposCotizacion(contactos, plantillas);
 
   return (
     <div className="mx-auto max-w-xl">
