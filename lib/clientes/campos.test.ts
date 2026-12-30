@@ -10,6 +10,7 @@ import {
   resumenInstalacion,
   camposPlanta,
   direccionPlanta,
+  telefonoOficina,
 } from "./campos";
 
 const rs = {
@@ -65,14 +66,38 @@ describe("contacto", () => {
     planta_id: "",
     telefono_celular: "55 4018 9999",
     telefono_oficina: "",
-    correo: "",
+    telefono_extension: "",
+    correo: "jair@rassini.test",
     recibe_facturas: false,
     recibe_informes: true,
     notas: "",
   };
 
-  it("acepta un contacto sin planta ni correo", () => {
+  it("acepta un contacto sin planta ni teléfono de oficina", () => {
     expect(esquema.safeParse(base).success).toBe(true);
+  });
+
+  it("el correo es obligatorio (D85)", () => {
+    expect(esquema.safeParse({ ...base, correo: "" }).success).toBe(false);
+  });
+
+  it("la extensión es opcional y se muestra junto al teléfono de oficina", () => {
+    expect(
+      esquema.safeParse({
+        ...base,
+        telefono_oficina: "442 123 4567",
+        telefono_extension: "214",
+      }).success,
+    ).toBe(true);
+    expect(
+      telefonoOficina({
+        telefono_oficina: "442 123 4567",
+        telefono_extension: "214",
+      }),
+    ).toBe("442 123 4567 ext. 214");
+    expect(
+      telefonoOficina({ telefono_oficina: null, telefono_extension: null }),
+    ).toBeNull();
   });
 
   it("valida área, correo, teléfono y planta", () => {

@@ -115,17 +115,37 @@ export function camposContrato(
       max: 80,
       ayuda: "Ejemplos: Mensual, Cada 15 días.",
     },
+    {
+      name: "dia_corte",
+      label: "Día de corte para facturar",
+      tipo: "entero",
+      opcional: true,
+      ayuda:
+        "Del 1 al 31. Vacío: el último día del mes. Ese día el sistema avisa qué toca cobrar.",
+    },
+    {
+      name: "condiciones_facturacion",
+      label: "Condiciones de facturación",
+      tipo: "textoLargo",
+      opcional: true,
+      ayuda:
+        "Cómo se factura según el contrato: qué se cobra, cada cuándo y qué pide el cliente. Aparece en el aviso de corte.",
+    },
     { name: "notas", label: "Notas", tipo: "textoLargo", opcional: true },
   ];
 }
 
-export const validarContrato: Validador = (v) =>
-  v.fecha_inicio && v.fecha_termino && v.fecha_termino < v.fecha_inicio
-    ? {
-        campo: "fecha_termino",
-        mensaje: "El término no puede ser anterior al inicio.",
-      }
-    : null;
+export const validarContrato: Validador = (v) => {
+  if (v.fecha_inicio && v.fecha_termino && v.fecha_termino < v.fecha_inicio)
+    return {
+      campo: "fecha_termino",
+      mensaje: "El término no puede ser anterior al inicio.",
+    };
+  const corte = typeof v.dia_corte === "string" ? v.dia_corte.trim() : "";
+  if (corte !== "" && !(Number(corte) >= 1 && Number(corte) <= 31))
+    return { campo: "dia_corte", mensaje: "Debe ser un día del 1 al 31." };
+  return null;
+};
 
 /**
  * Lo que sigue colgando de un contrato y hay que quitar a mano al terminarlo,

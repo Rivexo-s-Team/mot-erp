@@ -87,6 +87,8 @@ export default async function EditarContratoPage({
               incluye_filtros: c.incluye_filtros,
               incluye_laboratorio: c.incluye_laboratorio,
               frecuencia_visitas: c.frecuencia_visitas,
+              dia_corte: c.dia_corte,
+              condiciones_facturacion: c.condiciones_facturacion,
               notas: c.notas,
             })}
             cancelarHref={`/contratos/${c.id}`}

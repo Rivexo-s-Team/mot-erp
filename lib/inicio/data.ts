@@ -3,6 +3,7 @@ import { tienePermiso, type Sesion } from "@/lib/auth/session";
 import { diasDeAtraso } from "@/lib/facturacion/cobranza";
 import { facturasPorCobrar } from "@/lib/facturacion/data";
 import { alertasDeFiltro } from "@/lib/flota/data";
+import { cortesPorFacturar } from "@/lib/contratos/cortes-data";
 import { hoyEnMexico } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import type { Conteos } from "./pendientes";
@@ -57,6 +58,7 @@ export async function conteosDeInicio(sesion: Sesion): Promise<Conteos> {
     oportunidadesAbiertas,
     seguimientosPorHacer,
     cargosPorFacturar,
+    cortes,
     porCobrar,
   ] = await Promise.all([
     si(veOrdenes, () =>
@@ -126,6 +128,9 @@ export async function conteosDeInicio(sesion: Sesion): Promise<Conteos> {
           .is("deleted_at", null),
       ),
     ),
+    si(puede("cargos.ver") && puede("precios.ver"), () =>
+      cortesPorFacturar(hoy),
+    ),
     si(puede("facturacion.ver"), () => facturasPorCobrar()),
   ]);
 
@@ -139,6 +144,8 @@ export async function conteosDeInicio(sesion: Sesion): Promise<Conteos> {
     oportunidadesAbiertas,
     seguimientosPorHacer,
     cargosPorFacturar,
+    cortesPorFacturar: cortes ? cortes.length : null,
+    cortesDeHoy: cortes ? cortes.filter((c) => c.esHoy).length : null,
     facturasPorCobrar: porCobrar ? porCobrar.length : null,
     facturasVencidas: porCobrar
       ? porCobrar.filter((f) => diasDeAtraso(f, hoy) > 0).length

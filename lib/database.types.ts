@@ -588,6 +588,7 @@ export type Database = {
           recibe_facturas: boolean;
           recibe_informes: boolean;
           telefono_celular: string | null;
+          telefono_extension: string | null;
           telefono_oficina: string | null;
           updated_at: string;
         };
@@ -607,6 +608,7 @@ export type Database = {
           recibe_facturas?: boolean;
           recibe_informes?: boolean;
           telefono_celular?: string | null;
+          telefono_extension?: string | null;
           telefono_oficina?: string | null;
           updated_at?: string;
         };
@@ -625,6 +627,7 @@ export type Database = {
           recibe_facturas?: boolean;
           recibe_informes?: boolean;
           telefono_celular?: string | null;
+          telefono_extension?: string | null;
           telefono_oficina?: string | null;
           updated_at?: string;
         };
@@ -737,12 +740,14 @@ export type Database = {
       };
       contratos: {
         Row: {
+          condiciones_facturacion: string | null;
           contrato_origen_id: string | null;
           cotizacion_id: string | null;
           created_at: string;
           created_by: string | null;
           cuenta_id: string;
           deleted_at: string | null;
+          dia_corte: number | null;
           estado: string;
           fecha_inicio: string | null;
           fecha_termino: string | null;
@@ -761,12 +766,14 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          condiciones_facturacion?: string | null;
           contrato_origen_id?: string | null;
           cotizacion_id?: string | null;
           created_at?: string;
           created_by?: string | null;
           cuenta_id: string;
           deleted_at?: string | null;
+          dia_corte?: number | null;
           estado?: string;
           fecha_inicio?: string | null;
           fecha_termino?: string | null;
@@ -784,12 +791,14 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          condiciones_facturacion?: string | null;
           contrato_origen_id?: string | null;
           cotizacion_id?: string | null;
           created_at?: string;
           created_by?: string | null;
           cuenta_id?: string;
           deleted_at?: string | null;
+          dia_corte?: number | null;
           estado?: string;
           fecha_inicio?: string | null;
           fecha_termino?: string | null;
@@ -4093,6 +4102,7 @@ export type Database = {
         };
         Returns: string;
       };
+      corte_aviso_dias: { Args: Record<PropertyKey, never>; Returns: number };
       crear_factura: {
         Args: { p_cargos: string[]; p_razon_social: string };
         Returns: string;

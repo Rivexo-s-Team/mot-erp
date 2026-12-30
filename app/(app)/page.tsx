@@ -24,6 +24,7 @@ const ICONO_PENDIENTE: Record<string, IconoMenu> = {
   informes: "informes",
   oportunidades: "oportunidades",
   seguimientos: "oportunidades",
+  cortes: "cargos",
   cargos: "cargos",
   cobranza: "cobranza",
 };

@@ -51,7 +51,7 @@ Ve y puede hacer todo. Además de lo de los demás roles, es la única que:
 
 Lleva al prospecto hasta que se gana la venta.
 
-1. **Clientes** → "Nueva cuenta". En su ficha, "Agregar planta" y "Agregar contacto". La cuenta aparece como Prospecto hasta que tenga un contrato vigente.
+1. **Clientes** → "Nueva cuenta". En su ficha, "Agregar planta" y "Agregar contacto" (el correo del contacto es obligatorio; el teléfono de oficina puede llevar extensión). La cuenta aparece como Prospecto hasta que tenga un contrato vigente.
 2. En la planta, "Agregar equipo": identificador, aceite, volumen del reservorio y datos de instalación.
 3. **Oportunidades** → "Nueva oportunidad". Llena siempre el **siguiente paso con fecha**: cuando esa fecha llega, aparece en tu Inicio.
 4. Mueve la tarjeta de etapa arrastrándola (en celular, desde la ficha). Para Perdida o Descartada se pide el motivo.
@@ -68,6 +68,7 @@ Lleva contratos, facturación, cobranza y costos.
 - **Razón social y crédito:** **Clientes** → la cuenta → "Agregar razón social" → debajo, "Capturar" las condiciones de crédito.
 - **Contratos:** **Contratos** → el contrato → "Editar", "Agregar tarifa", "Agregar orden de compra". Una renta que se agrega a medio contrato lleva "Aplica desde"; una que deja de cobrarse se cierra con "Aplica hasta", no se elimina.
 - **Corte del mes** (a mes vencido):
+  0. **Inicio** → "Cortes por facturar" (o Cargos por facturar → "Cortes"): los contratos cuyo corte ya llegó, con lo que toca cobrar a cada uno y sus condiciones. El día de corte y las condiciones se capturan al editar el contrato.
   1. **Cargos por facturar** → "Rentas del mes" → el botón "Generar … cargos de renta".
   2. **Facturas** → "Nueva factura" → cliente, razón social y los cargos → "Armar factura".
   3. La ficha dice qué falta. Complétalo con "Editar" y "Descripción y claves".
