@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { esquemaCampos, valoresIniciales } from "@/lib/forms/campos";
+import {
+  plantillaDe,
+  esquemaCampos,
+  valoresIniciales,
+} from "@/lib/forms/campos";
 import {
   camposCotizacion,
   camposPartida,
@@ -137,5 +141,34 @@ describe("partida", () => {
     expect(esquema.safeParse({ ...contenedor, fuente_tipo: "" }).success).toBe(
       false,
     );
+  });
+});
+
+describe("plantillas de términos y condiciones", () => {
+  const plantillas = [
+    { nombre: "Renta", texto: "Vigencia de 30 días.\nPrecios más IVA." },
+    { nombre: "Por litro", texto: "Se cobra el reservorio completo." },
+  ];
+
+  it("el campo de términos ofrece las plantillas del catálogo", () => {
+    const campo = camposCotizacion([], plantillas).find(
+      (c) => c.name === "terminos",
+    );
+    expect(campo?.plantillas).toEqual(plantillas);
+    expect(
+      camposCotizacion([]).find((c) => c.name === "terminos")?.plantillas,
+    ).toEqual([]);
+  });
+
+  it("reconoce el texto de una plantilla aunque cambien espacios o saltos de línea", () => {
+    expect(
+      plantillaDe("  Vigencia de 30 días.\r\nPrecios más IVA.\n", plantillas)
+        ?.nombre,
+    ).toBe("Renta");
+  });
+
+  it("un texto ajustado a mano o vacío no es ninguna plantilla", () => {
+    expect(plantillaDe("Vigencia de 45 días.", plantillas)).toBeNull();
+    expect(plantillaDe("   ", plantillas)).toBeNull();
   });
 });

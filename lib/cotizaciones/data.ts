@@ -1,5 +1,6 @@
 import "server-only";
 import { direccionPlanta } from "@/lib/clientes/campos";
+import type { Plantilla } from "@/lib/forms/campos";
 import { createClient } from "@/lib/supabase/server";
 import type { ParametrosCotizador } from "./cotizador";
 
@@ -183,4 +184,20 @@ export async function terminosPorDefecto(): Promise<string | null> {
     .limit(1)
     .maybeSingle();
   return data?.texto ?? null;
+}
+
+/**
+ * Plantillas de términos y condiciones activas, en el orden del catálogo,
+ * para elegir una al editar la cotización.
+ */
+export async function plantillasDeTerminos(): Promise<Plantilla[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("terminos_condiciones")
+    .select("nombre, texto")
+    .eq("activo", true)
+    .order("orden")
+    .order("nombre");
+  if (error) throw new Error("No se pudieron cargar las plantillas.");
+  return data;
 }

@@ -1,5 +1,5 @@
 import { MONEDAS } from "@/lib/clientes/campos";
-import type { Campo, Opcion, Validador } from "@/lib/forms/campos";
+import type { Campo, Opcion, Plantilla, Validador } from "@/lib/forms/campos";
 
 /** Cotizaciones de partidas libres (DISENO §4.2 y decisión D10). */
 
@@ -26,7 +26,10 @@ export const etiqueta = (opciones: Opcion[], valor: string | null) =>
   opciones.find((o) => o.value === valor)?.label ?? valor ?? "—";
 
 /** Datos generales de la cotización. `contactos` son las personas del cliente. */
-export function camposCotizacion(contactos: Opcion[]): Campo[] {
+export function camposCotizacion(
+  contactos: Opcion[],
+  plantillas: Plantilla[] = [],
+): Campo[] {
   return [
     {
       name: "contacto_id",
@@ -99,7 +102,8 @@ export function camposCotizacion(contactos: Opcion[]): Campo[] {
       tipo: "textoLargo",
       opcional: true,
       ayuda:
-        "Salen en el PDF en su propio apartado, un párrafo por renglón. Se propone el texto estándar de Catálogos; ajústalo a esta propuesta.",
+        "Salen en el PDF en su propio apartado, un párrafo por renglón. Elige una plantilla de Catálogos y ajústala a esta propuesta.",
+      plantillas,
     },
     {
       name: "notas",

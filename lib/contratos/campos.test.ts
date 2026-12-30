@@ -6,6 +6,8 @@ import {
 } from "@/lib/forms/campos";
 import {
   avisoDeCierre,
+  CAMPOS_DOCUMENTO_CONTRATO,
+  ordenarDocumentos,
   estadoDeTarifa,
   validarTarifa,
   camposContrato,
@@ -309,5 +311,40 @@ describe("tarifas con fechas", () => {
     expect(estadoDeTarifa("2026-12-03", "2026-12-03", hoy)).toBe("vigente");
     expect(estadoDeTarifa("2026-12-04", null, hoy)).toBe("futura");
     expect(estadoDeTarifa(null, "2026-12-02", hoy)).toBe("terminada");
+  });
+});
+
+describe("documentos del contrato (D87)", () => {
+  it("exige tipo y título; la fecha de firma es opcional", () => {
+    const esquema = esquemaCampos(CAMPOS_DOCUMENTO_CONTRATO);
+    const base = {
+      tipo: "contrato",
+      titulo: "Contrato de renta 2024-2027",
+      fecha_documento: "",
+      notas: "",
+    };
+    expect(esquema.safeParse(base).success).toBe(true);
+    expect(esquema.safeParse({ ...base, titulo: "" }).success).toBe(false);
+    expect(esquema.safeParse({ ...base, tipo: "carta" }).success).toBe(false);
+  });
+
+  it("se leen en orden: el contrato primero y lo demás por fecha de firma", () => {
+    const doc = (tipo: string, fecha: string | null, creado: string) => ({
+      tipo,
+      fecha_documento: fecha,
+      created_at: `${creado}T10:00:00Z`,
+    });
+    const orden = ordenarDocumentos([
+      doc("convenio", "2025-06-01", "2026-12-30"),
+      doc("anexo", null, "2026-12-29"),
+      doc("contrato", "2024-04-01", "2026-12-31"),
+      doc("convenio", "2024-11-15", "2026-12-30"),
+    ]).map((d) => `${d.tipo} ${d.fecha_documento ?? "sin fecha"}`);
+    expect(orden).toEqual([
+      "contrato 2024-04-01",
+      "convenio 2024-11-15",
+      "convenio 2025-06-01",
+      "anexo sin fecha",
+    ]);
   });
 });

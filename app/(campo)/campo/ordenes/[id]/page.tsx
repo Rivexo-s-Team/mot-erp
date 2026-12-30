@@ -75,6 +75,12 @@ export default async function OrdenCampoPage({
           string,
         ][])
       : []),
+    ...(o.equipos_cliente?.partes
+      ? ([["Filtro del equipo", o.equipos_cliente.partes.nombre]] as [
+          string,
+          string,
+        ][])
+      : []),
     ["Robox", o.robox?.numero_serie ?? "Sin definir"],
     ["Técnico", nombres.get(o.tecnico_id) ?? "—"],
   ];

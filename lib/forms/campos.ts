@@ -39,7 +39,28 @@ export type Campo = {
   inicial?: boolean;
   /** Valor de un campo de texto u opciones en un registro nuevo. */
   valorInicial?: string;
+  /**
+   * Textos estándar para un campo de texto largo: el formulario ofrece
+   * elegir uno y lo escribe en el campo, donde se puede ajustar.
+   */
+  plantillas?: Plantilla[];
 };
+
+export type Plantilla = { nombre: string; texto: string };
+
+/**
+ * Qué plantilla es el texto escrito, si coincide con alguna (sin contar
+ * espacios al inicio o al final ni el tipo de salto de línea).
+ */
+export function plantillaDe(
+  texto: string,
+  plantillas: Plantilla[],
+): Plantilla | null {
+  const limpio = (t: string) => t.replace(/\r\n/g, "\n").trim();
+  const buscado = limpio(texto);
+  if (!buscado) return null;
+  return plantillas.find((p) => limpio(p.texto) === buscado) ?? null;
+}
 
 export type Fila = Record<string, string | number | boolean | null>;
 export type Valores = Record<string, string | boolean>;

@@ -52,11 +52,11 @@ Ve y puede hacer todo. Además de lo de los demás roles, es la única que:
 Lleva al prospecto hasta que se gana la venta.
 
 1. **Clientes** → "Nueva cuenta". En su ficha, "Agregar planta" y "Agregar contacto" (el correo del contacto es obligatorio; el teléfono de oficina puede llevar extensión). La cuenta aparece como Prospecto hasta que tenga un contrato vigente.
-2. En la planta, "Agregar equipo": identificador, aceite, volumen del reservorio y datos de instalación.
+2. En la planta, "Agregar equipo": identificador, aceite, filtro que le corresponde (de los filtros del inventario; para aceite emulsionado, el filtro con DST), volumen del reservorio y datos de instalación.
 3. **Oportunidades** → "Nueva oportunidad". Llena siempre el **siguiente paso con fecha**: cuando esa fecha llega, aparece en tu Inicio.
 4. Mueve la tarjeta de etapa arrastrándola (en celular, desde la ficha). Para Perdida o Descartada se pide el motivo.
 5. En la oportunidad, "Nueva cotización" → "Agregar partida" → "Marcar como enviada" → "Ver PDF". Si el cliente pide cambios, "Crear versión nueva a partir de esta"; una cotización enviada ya no se edita.
-6. Los **términos y condiciones** llegan ya escritos desde Catálogos; ajústalos a cada propuesta.
+6. Los **términos y condiciones** llegan ya escritos con la primera plantilla de Catálogos. En "Editar datos", el selector "Usar una plantilla…" cambia el texto por otra plantilla; después ajústalo a cada propuesta.
 7. Cuando el cliente acepta: "Marcar como aceptada" y etapa Ganada. El contrato lo crea Dirección.
 
 Consultas, sin editar: contratos, órdenes, laboratorio, facturas y cobranza de tus clientes, y el tablero de Dirección sin la parte de costos.
@@ -66,7 +66,7 @@ Consultas, sin editar: contratos, órdenes, laboratorio, facturas y cobranza de 
 Lleva contratos, facturación, cobranza y costos.
 
 - **Razón social y crédito:** **Clientes** → la cuenta → "Agregar razón social" → debajo, "Capturar" las condiciones de crédito.
-- **Contratos:** **Contratos** → el contrato → "Editar", "Agregar tarifa", "Agregar orden de compra". Una renta que se agrega a medio contrato lleva "Aplica desde"; una que deja de cobrarse se cierra con "Aplica hasta", no se elimina.
+- **Contratos:** **Contratos** → el contrato → "Editar", "Agregar tarifa", "Agregar orden de compra". En "Documentos firmados", "Agregar documento" (contrato, convenio modificatorio o anexo) y después "Subir PDF": el PDF no se puede reemplazar; una versión nueva se registra como otro documento. Una renta que se agrega a medio contrato lleva "Aplica desde"; una que deja de cobrarse se cierra con "Aplica hasta", no se elimina.
 - **Corte del mes** (a mes vencido):
   0. **Inicio** → "Cortes por facturar" (o Cargos por facturar → "Cortes"): los contratos cuyo corte ya llegó, con lo que toca cobrar a cada uno y sus condiciones. El día de corte y las condiciones se capturan al editar el contrato.
   1. **Cargos por facturar** → "Rentas del mes" → el botón "Generar … cargos de renta".

@@ -121,6 +121,8 @@ export default async function OrdenPage({
         "Datos de instalación",
         resumenInstalacion(o.equipos_cliente) || "Sin capturar",
       ]);
+    if (o.equipos_cliente?.partes)
+      datos.push(["Filtro del equipo", o.equipos_cliente.partes.nombre]);
     if (o.contrato_id && tienePermiso(sesion, "contratos.ver")) {
       datos.push([
         "Contrato",

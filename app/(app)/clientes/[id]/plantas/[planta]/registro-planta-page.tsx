@@ -1,3 +1,4 @@
+import { filtrosParaElegir } from "@/lib/flota/data";
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { ConfigForm } from "@/components/forms/config-form";
@@ -45,6 +46,7 @@ export async function RegistroPlantaPage({
     ? camposEquipo(
         await listarAceitesActivos(),
         tienePermiso(sesion, "precios.ver"),
+        await filtrosParaElegir(),
       )
     : CAMPOS_REQUISITO;
 
@@ -53,8 +55,9 @@ export async function RegistroPlantaPage({
     if (esEquipo) {
       const equipo = planta.equipos.find((e) => e.id === registro);
       if (equipo) {
-        const { aceites, costo, ...datos } = equipo;
+        const { aceites, partes, costo, ...datos } = equipo;
         void aceites;
+        void partes;
         fila = {
           ...datos,
           costo_aceite_virgen: costo?.costo_aceite_virgen ?? null,

@@ -158,6 +158,7 @@ function datosEquipo(e: PlantaCompleta["equipos"][number]): [string, string][] {
       "Aceite",
       e.aceites ? `${e.aceites.marca} ${e.aceites.nombre_comercial}` : null,
     ],
+    ["Filtro", e.partes?.nombre ?? null],
     ["Contenedores", contenedores],
     ["Conexión", e.tipo_conexion],
     [

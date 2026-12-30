@@ -402,3 +402,65 @@ export const validarOrdenCompra: Validador = (v) =>
 /** Una orden está vencida cuando su último día de vigencia ya pasó. */
 export const ordenVencida = (fechaTermino: string | null, hoy: string) =>
   fechaTermino !== null && fechaTermino < hoy;
+
+/** Documentos firmados del contrato (D87). PENDIENTE(P35): MOT confirma los tipos. */
+export const TIPOS_DOCUMENTO_CONTRATO: Opcion[] = [
+  { value: "contrato", label: "Contrato firmado" },
+  { value: "convenio", label: "Convenio modificatorio" },
+  { value: "anexo", label: "Anexo" },
+  { value: "otro", label: "Otro" },
+];
+
+export const CAMPOS_DOCUMENTO_CONTRATO: Campo[] = [
+  {
+    name: "tipo",
+    label: "Tipo de documento",
+    tipo: "opciones",
+    opciones: TIPOS_DOCUMENTO_CONTRATO,
+  },
+  {
+    name: "titulo",
+    label: "Título",
+    tipo: "texto",
+    max: 150,
+    ayuda:
+      "Ejemplos: Contrato de renta 2024-2027, Convenio 1: se agrega un Robox.",
+  },
+  {
+    name: "fecha_documento",
+    label: "Fecha de firma",
+    tipo: "fecha",
+    opcional: true,
+  },
+  {
+    name: "notas",
+    label: "Notas",
+    tipo: "textoLargo",
+    opcional: true,
+    ayuda: "Qué cambia o qué contiene, en una línea.",
+  },
+];
+
+type DocumentoOrdenable = {
+  tipo: string;
+  fecha_documento: string | null;
+  created_at: string;
+};
+
+/**
+ * Orden en que se leen: primero el contrato, después convenios, anexos y lo
+ * demás por fecha de firma (sin fecha, por cuándo se registraron), del más
+ * antiguo al más reciente, para seguir la historia del contrato.
+ */
+export function ordenarDocumentos<T extends DocumentoOrdenable>(
+  docs: T[],
+): T[] {
+  const fecha = (d: DocumentoOrdenable) =>
+    d.fecha_documento ?? d.created_at.slice(0, 10);
+  return [...docs].sort(
+    (a, b) =>
+      Number(b.tipo === "contrato") - Number(a.tipo === "contrato") ||
+      fecha(a).localeCompare(fecha(b)) ||
+      a.created_at.localeCompare(b.created_at),
+  );
+}

@@ -265,7 +265,11 @@ export const CAMPOS_COSTO = ["costo_aceite_virgen", "moneda"] as const;
  * Campos de un equipo del cliente. Los de costo solo se incluyen para quien
  * puede ver precios.
  */
-export function camposEquipo(aceites: Opcion[], conCosto: boolean): Campo[] {
+export function camposEquipo(
+  aceites: Opcion[],
+  conCosto: boolean,
+  filtros: Opcion[] = [],
+): Campo[] {
   const campos: Campo[] = [
     {
       name: "identificador",
@@ -289,6 +293,15 @@ export function camposEquipo(aceites: Opcion[], conCosto: boolean): Campo[] {
       tipo: "referencia",
       opcional: true,
       opciones: aceites,
+    },
+    {
+      name: "filtro_parte_id",
+      label: "Filtro que le corresponde",
+      tipo: "referencia",
+      opcional: true,
+      opciones: filtros,
+      ayuda:
+        "De los filtros del inventario. Para aceite emulsionado va el filtro con DST.",
     },
     {
       name: "volumen_reservorio_l",

@@ -26,7 +26,9 @@ import {
 } from "@/components/ui/native-select";
 import {
   esquemaCampos,
+  plantillaDe,
   type Campo,
+  type Plantilla,
   type Validador,
   type Valores,
 } from "@/lib/forms/campos";
@@ -91,6 +93,8 @@ function Formulario({
     register,
     handleSubmit,
     control,
+    getValues,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<Valores>({
     // Los campos llegan como datos, por eso el tipo se fija a mano.
@@ -183,13 +187,28 @@ function Formulario({
                   ))}
                 </NativeSelect>
               ) : campo.tipo === "textoLargo" ? (
-                <textarea
-                  id={idDe(campo.name)}
-                  rows={3}
-                  className="w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive md:text-sm"
-                  aria-invalid={Boolean(fieldError)}
-                  {...register(campo.name)}
-                />
+                <>
+                  {campo.plantillas?.length ? (
+                    <SelectorPlantilla
+                      id={idDe(`${campo.name}-plantilla`)}
+                      plantillas={campo.plantillas}
+                      texto={() => String(getValues(campo.name) ?? "")}
+                      usar={(texto) =>
+                        setValue(campo.name, texto, {
+                          shouldDirty: true,
+                          shouldValidate: true,
+                        })
+                      }
+                    />
+                  ) : null}
+                  <textarea
+                    id={idDe(campo.name)}
+                    rows={campo.plantillas?.length ? 8 : 3}
+                    className="w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive md:text-sm"
+                    aria-invalid={Boolean(fieldError)}
+                    {...register(campo.name)}
+                  />
+                </>
               ) : (
                 <Input
                   id={idDe(campo.name)}
@@ -271,4 +290,50 @@ function AyudaCampo({ control, nombre, calcular }: AyudaCampoProps) {
       {texto}
     </p>
   ) : null;
+}
+
+/**
+ * Elegir un texto estándar para un campo largo. Escribe la plantilla en el
+ * campo; si ya había un texto distinto de las plantillas, pregunta antes.
+ */
+function SelectorPlantilla({
+  id,
+  plantillas,
+  texto,
+  usar,
+}: {
+  id: string;
+  plantillas: Plantilla[];
+  texto: () => string;
+  usar: (texto: string) => void;
+}) {
+  return (
+    <NativeSelect
+      id={id}
+      aria-label="Usar una plantilla"
+      className="h-10 w-full"
+      value=""
+      onChange={(e) => {
+        const elegida = plantillas[Number(e.target.value)];
+        if (!elegida) return;
+        const actual = texto();
+        if (
+          actual.trim() &&
+          !plantillaDe(actual, plantillas) &&
+          !window.confirm(
+            `¿Cambiar el texto escrito por la plantilla "${elegida.nombre}"? Lo que ajustaste a mano se pierde.`,
+          )
+        )
+          return;
+        usar(elegida.texto);
+      }}
+    >
+      <NativeSelectOption value="">Usar una plantilla…</NativeSelectOption>
+      {plantillas.map((p, i) => (
+        <NativeSelectOption key={p.nombre} value={String(i)}>
+          {p.nombre}
+        </NativeSelectOption>
+      ))}
+    </NativeSelect>
+  );
 }
